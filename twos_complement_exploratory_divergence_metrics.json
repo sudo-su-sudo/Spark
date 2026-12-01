@@ -1,0 +1,46 @@
+{
+  "engine_name": "Twos_Complement_Exploratory_Symmetry_Engine",
+  "cycle_index": 1407,
+  "timestamp": "2026-11-27T06:14:25-05:00",
+  "track_id": 7,
+  "track_name": "Unconstrained Exploratory Divergence (Cognitive Breather)",
+  "track_key": "TRACK_7_EXPLORATORY_DIVERGENCE",
+  "ingested_historical_project": "PROJ_06_TWOS_COMPLEMENT_SIGN_INVERSION",
+  "project_name": "Two's-Complement Sign Inversion \u2014 2-Adic Valuation & Balanced Ternary Symmetry",
+  "milestone_index": "6/10",
+  "deliverable_file": "twos_complement_exploratory_divergence_metrics.json",
+  "canonical_source_documents": [
+    "Two's-Complement Sign Inversion Architecture (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "2-Adic Valuation Spectrum: Computing v_2(n) across [-2048, +2047] and verifying sign-inversion invariance v_2(-n) = v_2(n).",
+    "Balanced Ternary Sign Symmetry: Confirming exact negation symmetry without asymmetric INT_MIN overflow.",
+    "12-Bit Two's-Complement Hamming Weight Distribution: Comparing binary popcount against balanced ternary trit density.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Chaining state hashes into an unbroken audit trail."
+  ],
+  "exploratory_symmetry_metrics": {
+    "integers_evaluated": 4096,
+    "mean_2adic_valuation": 0.9971,
+    "valuation_negation_symmetry_pct": 100.0,
+    "mean_12bit_twos_comp_popcount": 6.0,
+    "mean_balanced_ternary_nonzero_trits": 5.2104,
+    "integers_per_second": 1469037.1
+  },
+  "key_metrics": {
+    "integers_evaluated": 4096,
+    "mean_2adic_valuation": 0.9971,
+    "valuation_negation_symmetry_pct": 100.0,
+    "mean_balanced_ternary_nonzero_trits": 5.2104,
+    "integers_per_second": 1469037.1,
+    "eval_latency_us": 2788.22,
+    "prior_anchor": "9e40003633eb05dadabfc00437189c4c5d6bc3764f15848be722aa2c971459b5",
+    "state_anchor_hash": "40c0d59f4c6a0d7e9636bde32b6cc7ca9723d6b44303c9526a02c0a14518ef96",
+    "final_moca_state_anchor": "40c0d59f4c6a0d7e9636bde32b6cc7ca9723d6b44303c9526a02c0a14518ef96",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 2.79,
+  "status": "COMPLETED",
+  "operational_verdict": "2ADIC_BALANCED_TERNARY_SYMMETRY_VERIFIED"
+}

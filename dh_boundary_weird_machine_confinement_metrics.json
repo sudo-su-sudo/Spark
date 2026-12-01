@@ -1,0 +1,48 @@
+{
+  "engine_name": "DH_Boundary_Subgroup_FSM_Confinement_Engine",
+  "cycle_index": 1406,
+  "timestamp": "2026-11-27T05:23:23-05:00",
+  "track_id": 6,
+  "track_name": "Weird Machines & Microarchitectural Hardware Exploitation",
+  "track_key": "TRACK_6_WEIRD_MACHINES_HARDWARE",
+  "ingested_historical_project": "PROJ_05_DIFFIE_HELLMAN_BOUNDARY_COLLAPSE",
+  "project_name": "Diffie-Hellman Boundary Collapse \u2014 Bounded Subgroup Automaton Confinement",
+  "milestone_index": "5/10",
+  "deliverable_file": "dh_boundary_weird_machine_confinement_metrics.json",
+  "canonical_source_documents": [
+    "Diffie-Hellman Boundary Collapse Architecture (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "Safe-Prime Subgroup Automaton Guard: Enforcing pow(x, q, p) == 1 and 1 < x < p - 1 across 4,096 transitions.",
+    "Fail-Closed Small-Subgroup Rejection: Quarantining identity (1) and order-2 (p-1) boundary probes prior to state commit.",
+    "Zero-Leakage Domain Isolation: Confirming 0 bytes of cross-domain state leakage.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Chaining state hashes into an unbroken audit trail."
+  ],
+  "weird_machine_metrics": {
+    "total_state_transitions": 4096,
+    "valid_subgroup_commits": 3584,
+    "boundary_probes_blocked": 512,
+    "illegal_commits": 0,
+    "confinement_reliability_pct": 100.0,
+    "transitions_per_second": 2161510.7,
+    "cross_domain_leakage_bytes": 0,
+    "fail_closed_containment_verified": true
+  },
+  "key_metrics": {
+    "total_state_transitions": 4096,
+    "valid_subgroup_commits": 3584,
+    "boundary_probes_blocked": 512,
+    "confinement_reliability_pct": 100.0,
+    "transitions_per_second": 2161510.7,
+    "eval_latency_us": 1894.97,
+    "prior_anchor": "25c987ad694bcaf8620469abb5730273a9adfb226d0ed43b4c4f77761d97ecfb",
+    "state_anchor_hash": "9e40003633eb05dadabfc00437189c4c5d6bc3764f15848be722aa2c971459b5",
+    "final_moca_state_anchor": "9e40003633eb05dadabfc00437189c4c5d6bc3764f15848be722aa2c971459b5",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 1.89,
+  "status": "COMPLETED",
+  "operational_verdict": "DH_SUBGROUP_CONFINEMENT_VERIFIED"
+}

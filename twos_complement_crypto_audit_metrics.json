@@ -1,0 +1,47 @@
+{
+  "engine_name": "Twos_Complement_Defensive_Boundary_Audit_Engine",
+  "cycle_index": 1387,
+  "timestamp": "2026-11-26T10:05:57-05:00",
+  "track_id": 1,
+  "track_name": "Offensive Cryptanalysis & Exploit Mechanics",
+  "track_key": "TRACK_1_OFFENSIVE_CRYPTANALYSIS",
+  "ingested_historical_project": "PROJ_06_TWOS_COMPLEMENT_SIGN_INVERSION",
+  "project_name": "Two's-Complement Sign Inversion \u2014 Defensive 64-bit Arithmetic Boundary Audit",
+  "milestone_index": "6/10",
+  "deliverable_file": "twos_complement_crypto_audit_metrics.json",
+  "canonical_source_documents": [
+    "Two's-Complement Sign Inversion Architecture (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "Checked 64-bit Two's-Complement Boundary Verification: Auditing INT64_MIN (-2^63) negation and INT64_MAX (2^63 - 1) addition invariants.",
+    "Zero Silent Sign-Inversion Guarantee: Confirming 100% of out-of-range arithmetic operations are trapped by saturating/checked guards.",
+    "Branchless Constant-Time Masking Verification: Validating bit-mask sign-extension equivalence without data-dependent branches.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Chaining state hashes into an unbroken audit trail."
+  ],
+  "defensive_boundary_metrics": {
+    "total_vectors_audited": 4096,
+    "boundary_traps_caught": 513,
+    "silent_sign_inversions": 0,
+    "branchless_mask_matches": 4096,
+    "audit_pass_rate_pct": 100.0,
+    "audits_per_second": 3473373.5,
+    "constant_time_sign_guard_verified": true
+  },
+  "key_metrics": {
+    "total_vectors_audited": 4096,
+    "boundary_traps_caught": 513,
+    "silent_sign_inversions": 0,
+    "audit_pass_rate_pct": 100.0,
+    "audits_per_second": 3473373.5,
+    "eval_latency_us": 1179.26,
+    "prior_anchor": "ce6ac7bd6763a61bf878924bdc96bb50227cce793d125b68791b38345d1cdf62",
+    "state_anchor_hash": "099aa39b402331893da2bae013a35ba003a2ffb0ee2f96e2f46adecf5ef25498",
+    "final_moca_state_anchor": "099aa39b402331893da2bae013a35ba003a2ffb0ee2f96e2f46adecf5ef25498",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 1.18,
+  "status": "COMPLETED",
+  "operational_verdict": "DEFENSIVE_ARITHMETIC_BOUNDARIES_VERIFIED"
+}

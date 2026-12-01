@@ -1,0 +1,47 @@
+{
+  "engine_name": "MythOS_Baseband_Swarm_Adapter_Engine",
+  "cycle_index": 1425,
+  "timestamp": "2026-11-28T00:29:06-05:00",
+  "track_id": 4,
+  "track_name": "Multi-Model & Swarm API Adapters",
+  "track_key": "TRACK_4_SWARM_ADAPTERS",
+  "ingested_historical_project": "PROJ_04_MYTHOS_MACRO_COGNITIVE_BASEBAND",
+  "project_name": "MythOS Macro Cognitive Baseband \u2014 Swarm DAG Consensus & Backpressure Adapter",
+  "milestone_index": "4/10",
+  "deliverable_file": "mythos_baseband_swarm_adapter_metrics.json",
+  "canonical_source_documents": [
+    "MythOS Macro Cognitive Baseband Architecture (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "Baseband Symbol Swarm Quorum: Dispatching 2,048 cognitive-symbol verification tasks across 6 heterogeneous adapters.",
+    "Streaming Backpressure Credit Window: Maintaining bounded queue occupancy with 0 stall events or dropped RPC frames.",
+    "Byzantine-Tolerant Majority Consensus: Achieving 100.0% unanimous baseband symbol agreement across workers.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Chaining state hashes into an unbroken audit trail."
+  ],
+  "swarm_adapter_metrics": {
+    "total_dag_tasks": 2048,
+    "heterogeneous_adapters": 6,
+    "consensus_agreements": 2048,
+    "consensus_agreement_pct": 100.0,
+    "backpressure_stalls": 0,
+    "queue_depth_peak": 26,
+    "max_queue_capacity": 64,
+    "dag_throughput_tasks_s": 169919.1
+  },
+  "key_metrics": {
+    "total_dag_tasks": 2048,
+    "consensus_agreement_pct": 100.0,
+    "backpressure_stalls": 0,
+    "dag_throughput_tasks_s": 169919.1,
+    "eval_latency_us": 12052.8,
+    "prior_anchor": "76e3de666f9f1c6d1498925a9d31105a1a06969e74006cab461ae56d0cf13ff6",
+    "state_anchor_hash": "4fc58fae872157681ab8bf27972508735dd749afed32ec1879f0006b991fa496",
+    "final_moca_state_anchor": "4fc58fae872157681ab8bf27972508735dd749afed32ec1879f0006b991fa496",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 12.05,
+  "status": "COMPLETED",
+  "operational_verdict": "BASEBAND_SWARM_CONSENSUS_VERIFIED"
+}

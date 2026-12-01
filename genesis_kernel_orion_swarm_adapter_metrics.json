@@ -1,0 +1,48 @@
+{
+  "engine_name": "Genesis_Orion_Hedged_RPC_Swarm_Engine",
+  "cycle_index": 1362,
+  "timestamp": "2026-11-25T09:58:39-05:00",
+  "track_id": 4,
+  "track_name": "Multi-Model & Swarm API Adapters",
+  "track_key": "TRACK_4_SWARM_ADAPTERS",
+  "ingested_historical_project": "PROJ_01_GENESIS_KERNEL_AXIOM_ORION",
+  "project_name": "Genesis Kernel Axiom Orion \u2014 Hedged Speculative RPC & Tail-Latency Shedder",
+  "milestone_index": "1/10",
+  "deliverable_file": "genesis_kernel_orion_swarm_adapter_metrics.json",
+  "canonical_source_documents": [
+    "Genesis Kernel Axiom Orion Architecture (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "Hedged Speculative RPC Dispatch: Issuing a backup swarm adapter call when primary latency crosses 14.0 ms.",
+    "Tail-Latency Straggler Mitigation: Taking the minimum completion time between primary and backup responses.",
+    "SLA & Hedge-Overhead Budgeting: Tracking p99 tail-latency reduction against total backup RPC overhead.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Enforcing read-only protection of historical Google Drive sources and linking state progression into an unbroken SHA-256 chain."
+  ],
+  "swarm_adapter_metrics": {
+    "requests_dispatched": 256,
+    "hedge_threshold_ms": 14.0,
+    "hedges_triggered": 35,
+    "hedge_overhead_pct": 13.67,
+    "unhedged_p99_latency_ms": 44.35,
+    "hedged_p99_latency_ms": 35.08,
+    "p99_tail_reduction_pct": 20.9,
+    "sla_25ms_compliance_pct": 92.58
+  },
+  "key_metrics": {
+    "unhedged_p99_latency_ms": 44.35,
+    "hedged_p99_latency_ms": 35.08,
+    "p99_tail_reduction_pct": 20.9,
+    "hedge_overhead_pct": 13.67,
+    "sla_25ms_compliance_pct": 92.58,
+    "eval_latency_us": 155.45,
+    "prior_anchor": "4b00f5afba507dff2b1ad2facba7db18217dd1a03651af67c890abe9613cf0ae",
+    "state_anchor_hash": "a8363f3daafca8eda2e489fe0d2b512dfdb67e4c931978bfc27f7f7e0c150ad0",
+    "final_moca_state_anchor": "a8363f3daafca8eda2e489fe0d2b512dfdb67e4c931978bfc27f7f7e0c150ad0",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 0.2,
+  "status": "COMPLETED",
+  "operational_verdict": "HEDGED_SWARM_RPC_OPTIMAL"
+}

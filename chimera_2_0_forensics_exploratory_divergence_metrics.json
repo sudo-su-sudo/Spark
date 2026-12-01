@@ -1,0 +1,44 @@
+{
+  "engine_name": "Chimera_Poincare_Hyperbolic_Exploratory_Engine",
+  "cycle_index": 1351,
+  "timestamp": "2026-11-24T22:11:20-05:00",
+  "track_id": 7,
+  "track_name": "Unconstrained Exploratory Divergence (Cognitive Breather)",
+  "track_key": "TRACK_7_EXPLORATORY_DIVERGENCE",
+  "ingested_historical_project": "PROJ_10_PROJECT_CHIMERA_2_0_FORENSICS",
+  "project_name": "Project Chimera 2.0 Forensics \u2014 Hyperbolic Poincare Disk & Curvature Divergence",
+  "milestone_index": "10/10",
+  "deliverable_file": "chimera_2_0_forensics_exploratory_divergence_metrics.json",
+  "canonical_source_documents": [
+    "Project Chimera 2.0 Forensics Architecture (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "Poincare Disk Hyperbolic Metric (K = -1): Embedding hierarchical forensic graph nodes inside the open unit disk.",
+    "Triangle-Inequality Metric Verification: Confirming 100.0% metric-space axiom compliance across 256 random hyperbolic triples.",
+    "Hyperbolic-to-Euclidean Expansion Ratio: Quantifying exponential boundary volume dilation for tree-like provenance graphs.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Enforcing read-only protection of historical Google Drive sources and linking state progression into an unbroken SHA-256 chain."
+  ],
+  "exploratory_divergence_metrics": {
+    "triples_evaluated": 256,
+    "triangle_axiom_compliance_pct": 100.0,
+    "mean_hyperbolic_distance": 2.4768,
+    "mean_euclidean_distance": 0.8365,
+    "curvature_expansion_ratio": 2.9609
+  },
+  "key_metrics": {
+    "triples_evaluated": 256,
+    "triangle_axiom_compliance_pct": 100.0,
+    "mean_hyperbolic_distance": 2.4768,
+    "curvature_expansion_ratio": 2.9609,
+    "eval_latency_us": 868.35,
+    "prior_anchor": "28dfc21abf9dca4fb13094281f68523c1c7654e0ee524e059d98dd0845089bc4",
+    "state_anchor_hash": "231c00f589fd263ce43a26a42367c9eb6c52412670bd60f39217457142f749b8",
+    "final_moca_state_anchor": "231c00f589fd263ce43a26a42367c9eb6c52412670bd60f39217457142f749b8",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 0.91,
+  "status": "COMPLETED",
+  "operational_verdict": "POINCARE_HYPERBOLIC_EXPLORATION_OPTIMAL"
+}

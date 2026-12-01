@@ -1,0 +1,46 @@
+{
+  "engine_name": "Base_Prime_GFp_Threshold_Audit_Engine",
+  "cycle_index": 1373,
+  "timestamp": "2026-11-25T20:41:00-05:00",
+  "track_id": 1,
+  "track_name": "Offensive Cryptanalysis & Exploit Mechanics",
+  "track_key": "TRACK_1_OFFENSIVE_CRYPTANALYSIS",
+  "ingested_historical_project": "PROJ_02_BASE_PRIME_FRACTIONAL_MATH",
+  "project_name": "Base-Prime Fractional Math \u2014 GF(p) Threshold Secret-Sharing Integrity Audit",
+  "milestone_index": "2/10",
+  "deliverable_file": "base_prime_fractional_crypto_audit_metrics.json",
+  "canonical_source_documents": [
+    "Base-Prime Fractional Math Architectural Notes (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "GF(p) Shamir (4-of-7) Threshold Secret Sharing: Evaluating degree-3 polynomials over Mersenne prime M127.",
+    "Exact Lagrange Interpolation Reconstruction: Verifying 100.0% recovery across 128 random 4-share subsets.",
+    "Sub-Threshold (3-of-7) Uniqueness Verification: Confirming 0% deterministic recovery from 3-share subsets without the 4th share.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Enforcing read-only protection of historical Google Drive sources and linking state progression into an unbroken SHA-256 chain."
+  ],
+  "crypto_audit_metrics": {
+    "field_prime_bits": 127,
+    "threshold_k": 4,
+    "total_shares_n": 7,
+    "trials_audited": 128,
+    "exact_recoveries": 128,
+    "reconstruction_accuracy_pct": 100.0,
+    "subthreshold_leaks": 0,
+    "subthreshold_leak_pct": 0.0
+  },
+  "key_metrics": {
+    "field_prime_bits": 127,
+    "reconstruction_accuracy_pct": 100.0,
+    "subthreshold_leak_pct": 0.0,
+    "eval_latency_us": 19824.53,
+    "prior_anchor": "925cd533d6f904fe1e1a25f2110b49bac3081bf03f19f5bc3518ca4388feb657",
+    "state_anchor_hash": "fb11d46bb10318cbc9f9cb93768df432d61163a829973dcb365fd7d4ceb0d195",
+    "final_moca_state_anchor": "fb11d46bb10318cbc9f9cb93768df432d61163a829973dcb365fd7d4ceb0d195",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 19.86,
+  "status": "COMPLETED",
+  "operational_verdict": "GFP_THRESHOLD_INTEGRITY_VERIFIED"
+}

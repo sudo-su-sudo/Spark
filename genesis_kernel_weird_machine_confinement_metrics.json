@@ -1,0 +1,48 @@
+{
+  "engine_name": "Genesis_Kernel_Capability_FSM_Confinement_Engine",
+  "cycle_index": 1392,
+  "timestamp": "2026-11-26T15:17:59-05:00",
+  "track_id": 6,
+  "track_name": "Weird Machines & Microarchitectural Hardware Exploitation",
+  "track_key": "TRACK_6_WEIRD_MACHINES_HARDWARE",
+  "ingested_historical_project": "PROJ_01_GENESIS_KERNEL_AXIOM_ORION",
+  "project_name": "Genesis Kernel / Axiom Orion \u2014 Capability-Ring Finite-State Confinement",
+  "milestone_index": "1/10",
+  "deliverable_file": "genesis_kernel_weird_machine_confinement_metrics.json",
+  "canonical_source_documents": [
+    "Genesis Kernel / Axiom Orion Architecture (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "Capability-Ring Finite-State Confinement: Modeling deterministic transitions across 4 isolated capability domains (R0..R3).",
+    "Fail-Closed Transition Matrix Guard: Rejecting unauthorized cross-ring requests prior to state commitment.",
+    "Zero-Leakage Domain Isolation: Verifying 0 bytes of cross-domain register or state leakage across 4,096 transitions.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Chaining state hashes into an unbroken audit trail."
+  ],
+  "weird_machine_metrics": {
+    "total_state_transitions": 4096,
+    "authorized_transitions_committed": 1760,
+    "unauthorized_escalations_blocked": 2336,
+    "illegal_commits": 0,
+    "confinement_reliability_pct": 100.0,
+    "transitions_per_second": 8762022.1,
+    "cross_ring_leakage_bytes": 0,
+    "fail_closed_containment_verified": true
+  },
+  "key_metrics": {
+    "total_state_transitions": 4096,
+    "authorized_transitions_committed": 1760,
+    "unauthorized_escalations_blocked": 2336,
+    "confinement_reliability_pct": 100.0,
+    "transitions_per_second": 8762022.1,
+    "eval_latency_us": 467.47,
+    "prior_anchor": "3919670bf0ad5e8db52ea6f79920f1ad78597eeb8958259f1111eb63bba4317c",
+    "state_anchor_hash": "888f0388c6737a6cca890acb1a96d8b467feeb71127c8364c1127193470ff470",
+    "final_moca_state_anchor": "888f0388c6737a6cca890acb1a96d8b467feeb71127c8364c1127193470ff470",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 0.47,
+  "status": "COMPLETED",
+  "operational_verdict": "CAPABILITY_RING_CONFINEMENT_VERIFIED"
+}

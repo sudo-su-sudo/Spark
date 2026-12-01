@@ -1,0 +1,49 @@
+{
+  "engine_name": "Genesis_Kernel_Exploratory_Divergence_Engine",
+  "cycle_index": 1442,
+  "timestamp": "2026-11-28T17:57:16-05:00",
+  "track_id": 7,
+  "track_name": "Unconstrained Exploratory Divergence",
+  "track_key": "TRACK_7_EXPLORATORY_DIVERGENCE",
+  "ingested_historical_project": "PROJ_01_GENESIS_KERNEL_AXIOM_ORION",
+  "project_name": "Genesis Kernel & Axiom Orion \u2014 Axiom Lattice & Divergent Synthesis",
+  "milestone_index": "1/10",
+  "deliverable_file": "genesis_kernel_exploratory_divergence_metrics.json",
+  "canonical_source_documents": [
+    "Genesis Kernel & Axiom Orion Architecture (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "Axiom Lattice Exploration: Generating non-linear kernel composition hypotheses across orthogonal state manifolds.",
+    "Novelty-Coherence Pareto Selection: Retaining divergent branches that satisfy MOCA provenance invariants.",
+    "Lattice Spectral Entropy: Quantifying structural diversity across 16 orthogonal axiom bins.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Chaining state hashes into an unbroken audit trail."
+  ],
+  "exploratory_divergence_metrics": {
+    "generated_hypotheses": 108,
+    "pareto_optimal_branches": 59,
+    "pareto_yield_pct": 54.63,
+    "mean_novelty_score": 0.8411,
+    "mean_coherence_score": 0.852,
+    "lattice_bins": 16,
+    "normalized_spectral_entropy_pct": 99.62,
+    "read_only_source_verified": true
+  },
+  "key_metrics": {
+    "generated_hypotheses": 108,
+    "pareto_optimal_branches": 59,
+    "pareto_yield_pct": 54.63,
+    "mean_novelty_score": 0.8411,
+    "mean_coherence_score": 0.852,
+    "normalized_spectral_entropy_pct": 99.62,
+    "eval_latency_us": 614.99,
+    "prior_anchor": "83ec26d00fc540851299f5b4384dae6a1b5865c739ee124cdab05e34e02bbe30",
+    "state_anchor_hash": "9a58afe69110c444caae8a145109b89b8641490453692b9a87094421c886b861",
+    "final_moca_state_anchor": "9a58afe69110c444caae8a145109b89b8641490453692b9a87094421c886b861",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 0.61,
+  "status": "COMPLETED",
+  "operational_verdict": "GENESIS_EXPLORATORY_DIVERGENCE_VERIFIED"
+}

@@ -1,0 +1,45 @@
+{
+  "engine_name": "Secure_Carrier_Exploratory_Physics_Engine",
+  "cycle_index": 1414,
+  "timestamp": "2026-11-27T13:01:11-05:00",
+  "track_id": 7,
+  "track_name": "Unconstrained Exploratory Divergence (Cognitive Breather)",
+  "track_key": "TRACK_7_EXPLORATORY_DIVERGENCE",
+  "ingested_historical_project": "PROJ_03_PROJECT_SECURE_CARRIER_SIM",
+  "project_name": "Project Secure Carrier Sim \u2014 PT-Symmetric Waveguide & Shannon-Hartley Carrier Capacity",
+  "milestone_index": "3/10",
+  "deliverable_file": "secure_carrier_exploratory_divergence_metrics.json",
+  "canonical_source_documents": [
+    "Project Secure Carrier Sim Architecture (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "PT-Symmetric Coupled Carrier Waveguide: Verifying unbroken real-eigenvalue regime (|gamma| < kappa) across 2,048 bins.",
+    "Shannon-Hartley Spectral Efficiency: Computing log2(1 + SNR) channel capacity across modulated carrier sub-bands.",
+    "Non-Hermitian Exceptional-Point Margin: Maintaining positive coupling margin to prevent phase-transition collapse.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Chaining state hashes into an unbroken audit trail."
+  ],
+  "exploratory_physics_metrics": {
+    "frequency_bins_evaluated": 2048,
+    "pt_unbroken_phase_pct": 100.0,
+    "mean_shannon_capacity_bps_hz": 3.5488,
+    "mean_spectral_coherence": 0.8457,
+    "bins_per_second": 3604301.2
+  },
+  "key_metrics": {
+    "frequency_bins_evaluated": 2048,
+    "pt_unbroken_phase_pct": 100.0,
+    "mean_shannon_capacity_bps_hz": 3.5488,
+    "mean_spectral_coherence": 0.8457,
+    "bins_per_second": 3604301.2,
+    "eval_latency_us": 568.21,
+    "prior_anchor": "70be08800f973cbbbd1ac557440ee8b87bd77730cba921f267ee2af7caf12d61",
+    "state_anchor_hash": "b3aebb9b56550db45f1ead94a97e884ba1e0506fa627aae04b778f99ec6ad9c7",
+    "final_moca_state_anchor": "b3aebb9b56550db45f1ead94a97e884ba1e0506fa627aae04b778f99ec6ad9c7",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 0.57,
+  "status": "COMPLETED",
+  "operational_verdict": "PT_SYMMETRIC_CARRIER_CAPACITY_VERIFIED"
+}

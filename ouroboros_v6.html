@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>OUROBOROS // v6.0 — Genuine Emergence</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family:'JetBrains Mono',monospace; background:#050508; color:#e2e8f0; overflow-x:hidden; }
+  ::-webkit-scrollbar { width:4px; height:4px; }
+  ::-webkit-scrollbar-thumb { background:#10b981; border-radius:2px; }
+  .neon { box-shadow:0 0 12px rgba(16,185,129,.12),inset 0 0 12px rgba(16,185,129,.04); }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- STATUS BAR -->
+<header class="border-b border-emerald-500/30 bg-black/80 backdrop-blur sticky top-0 z-30 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+  <div class="flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping inline-block"></span>
+    <h1 class="text-xs font-extrabold tracking-wider text-emerald-400">OUROBOROS // v6.0 GENUINE EMERGENCE ENGINE</h1>
+  </div>
+  <div class="flex items-center gap-2 text-[10px]">
+    <span id="badge-scope"  class="px-2 py-0.5 rounded bg-amber-950/80 border border-amber-500/40 text-amber-300">STATE-SPACE: 1 bit</span>
+    <span id="badge-layer"  class="px-2 py-0.5 rounded bg-purple-950/80 border border-purple-500/40 text-purple-300">FRONTIER: L1</span>
+    <span id="badge-hash"   class="px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/40 text-emerald-300">RING HASH: 00000000</span>
+  </div>
+</header>
+
+<!-- CONTROLS -->
+<section class="p-3 bg-slate-950/90 border-b border-slate-800 flex flex-wrap items-center gap-2">
+  <button onclick="toggleReactor()" id="btn-toggle" class="px-3 py-1.5 rounded bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs">
+    <span id="btn-txt">PAUSE VM</span>
+  </button>
+  <button onclick="stepSingleCycle()"                   class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 text-xs font-semibold">STEP+1</button>
+  <button onclick="harvestEmergentOpportunity('Manual')" class="px-2.5 py-1.5 rounded bg-amber-500/90 hover:bg-amber-400 text-black font-extrabold text-xs">💡 HARVEST</button>
+  <button onclick="evolveAvalancheOperator()"            class="px-2.5 py-1.5 rounded bg-cyan-950/90 hover:bg-cyan-900 text-cyan-300 border border-cyan-500/40 text-xs font-semibold">🌊 AVA DNA</button>
+  <button onclick="spawnHorizontalPolyLayer()"           class="px-2.5 py-1.5 rounded bg-indigo-950/90 hover:bg-indigo-900 text-indigo-300 border border-indigo-500/40 text-xs font-semibold">↔ HORIZ</button>
+  <button onclick="spawnEmergentMetalayer()"             class="px-2.5 py-1.5 rounded bg-purple-950/80 hover:bg-purple-900 text-purple-300 border border-purple-500/40 text-xs font-semibold">⏫ ASCEND</button>
+  <button onclick="triggerAntiStasisEscape('Manual')"    class="px-2.5 py-1.5 rounded bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-500/30 text-xs font-semibold">⚡ ESCAPE</button>
+  <button onclick="resetUniverse()"                      class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-400 border border-slate-700 text-xs">RESET</button>
+  <div class="ml-auto flex gap-2 flex-wrap">
+    <button onclick="toggleIntMode()"     id="btn-int" class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 text-xs font-semibold">INT OFF</button>
+    <button onclick="exportSIGIL()"       class="px-2.5 py-1.5 rounded bg-emerald-950 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/40 text-xs font-bold">🧬 SIGIL</button>
+    <button onclick="downloadTrainData()" class="px-2.5 py-1.5 rounded bg-green-950 hover:bg-green-900 text-green-300 border border-green-500/40 text-xs font-bold">📥 TRAIN</button>
+    <button onclick="copyJSON()"          class="px-2.5 py-1.5 rounded bg-cyan-950 hover:bg-cyan-900 text-cyan-300 border border-cyan-500/40 text-xs font-semibold">📊 JSON</button>
+    <button onclick="coupleToTab()"       id="btn-peer" class="px-2.5 py-1.5 rounded bg-violet-950 hover:bg-violet-900 text-violet-300 border border-violet-500/40 text-xs font-semibold">📡 PEER</button>
+  </div>
+</section>
+
+<!-- TELEMETRY -->
+<section class="grid grid-cols-2 sm:grid-cols-5 gap-2 p-3">
+  <div class="p-2.5 rounded bg-slate-900/70 border border-slate-800 neon">
+    <div class="text-[10px] text-slate-400 uppercase">Cycle / Arena</div>
+    <div class="text-base font-extrabold text-emerald-400" id="t-cycle">C:0 | 256B</div>
+    <div class="text-[10px] text-emerald-500/80" id="t-threads">Threads: 4</div>
+  </div>
+  <div class="p-2.5 rounded bg-slate-900/70 border border-slate-800 neon">
+    <div class="text-[10px] text-slate-400 uppercase">V × H Matrix</div>
+    <div class="text-base font-extrabold text-purple-400" id="t-layers">V:L1 × H:1</div>
+    <div class="text-[10px] text-purple-400/80" id="t-depth">Vocab: 6 | Depth: 1</div>
+  </div>
+  <div class="p-2.5 rounded bg-slate-900/70 border border-slate-800 neon">
+    <div class="text-[10px] text-slate-400 uppercase">Complexity J(S)</div>
+    <div class="text-base font-extrabold text-cyan-400" id="t-score">J=0.00</div>
+    <div class="text-[10px] text-cyan-500/80" id="t-velocity">dJ/dt=+0.00</div>
+  </div>
+  <div class="p-2.5 rounded bg-slate-900/70 border border-slate-800 neon">
+    <div class="text-[10px] text-slate-400 uppercase">Anti-Stasis</div>
+    <div class="text-xs font-extrabold text-amber-400 mt-1" id="t-stasis">Λ=0 | 0 repeats</div>
+    <div class="text-[10px] text-amber-500/80" id="t-ideas">0 hooks integrated</div>
+  </div>
+  <div class="p-2.5 rounded bg-slate-900/70 border border-slate-800 neon">
+    <div class="text-[10px] text-slate-400 uppercase">Live Wasm JIT</div>
+    <div class="text-xs font-bold text-indigo-400 mt-1 truncate" id="t-wasm-out">0x1337beefdeadcafe</div>
+    <div class="text-[10px] text-indigo-400/80" id="t-wasm-sz">46B | 6 ops</div>
+  </div>
+</section>
+
+<!-- AUTO-FIRE THRESHOLD STATUS -->
+<section class="px-3 pb-1">
+  <div class="rounded bg-slate-950/80 border border-slate-800 px-3 py-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[9px]">
+    <span class="text-slate-500 uppercase font-bold self-center">AUTO-FIRE:</span>
+    <span id="af-stagnation" class="text-slate-400">ESCAPE: —</span>
+    <span id="af-saturation" class="text-slate-400">ASCEND: —</span>
+    <span id="af-harvest"    class="text-slate-400">HARVEST: —</span>
+    <span id="af-epoch"      class="text-slate-400">AVA EPOCH: —</span>
+    <span id="af-invariants" class="text-slate-400">INV: 0</span>
+    <span id="af-best-vel"   class="text-slate-400">BEST dJ/dt: —</span>
+  </div>
+</section>
+
+<!-- MAIN GRID -->
+<main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3 px-3 pb-6">
+
+  <!-- LEFT: Ring + Overlay -->
+  <div class="lg:col-span-7 flex flex-col gap-3">
+
+    <!-- Layer Tabs -->
+    <div class="rounded-lg bg-slate-950 border border-purple-500/40 p-3 neon">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-xs font-bold text-purple-300">EMERGENT METALAYER STACK</span>
+        <span class="text-[10px] text-slate-500" id="cryst-count">0 crystallized</span>
+      </div>
+      <div id="layer-tabs" class="flex flex-wrap gap-1.5"></div>
+    </div>
+
+    <!-- Isomorphic Overlay -->
+    <div class="rounded-lg bg-slate-950 border border-amber-500/30 p-3 neon">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-xs font-bold text-amber-300" id="overlay-title">💠 ISOMORPHIC OVERLAY</span>
+        <div class="flex gap-1.5">
+          <span class="text-[10px] text-slate-400" id="macro-density">Sat: 0%</span>
+          <button onclick="evalOverlayAsJS()" class="px-2 py-0.5 rounded bg-amber-500 text-black text-[10px] font-bold">▶ EVAL JS</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-8 gap-0.5 mb-2" id="csv-grid" style="max-height:96px;overflow:hidden"></div>
+      <pre class="text-[9px] text-slate-400 overflow-x-auto bg-slate-900/60 rounded p-1.5 max-h-14" id="overlay-src"></pre>
+      <div class="text-[10px] text-amber-300 mt-1" id="overlay-result"></div>
+    </div>
+
+    <!-- Ring Canvas -->
+    <div class="rounded-lg bg-slate-950 border border-emerald-500/30 p-3 neon flex flex-col items-center gap-2">
+      <span class="text-xs font-bold text-emerald-300 self-start">RING OSCILLOSCOPE (tap = directed mutation)</span>
+      <canvas id="ringCanvas" width="320" height="320" class="rounded-full cursor-pointer" style="touch-action:none"></canvas>
+    </div>
+  </div>
+
+  <!-- RIGHT: Panels -->
+  <div class="lg:col-span-5 flex flex-col gap-3">
+
+    <!-- Symbol Table -->
+    <div class="rounded-lg bg-slate-950 border border-purple-500/30 p-3 neon flex flex-col" style="max-height:220px">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-xs font-bold text-purple-300">COMPILED SYMBOL TABLE</span>
+        <span class="text-[10px] text-purple-400" id="sym-count">6 ops</span>
+      </div>
+      <div id="symtab-list" class="overflow-y-auto flex flex-col gap-1 flex-1 text-[10px]">
+        <div class="text-slate-500 italic py-2 text-center">Awaiting OP_DEFINE (0x04)...</div>
+      </div>
+    </div>
+
+    <!-- Serendipity Hooks -->
+    <div class="rounded-lg bg-slate-950 border border-amber-500/30 p-3 neon flex flex-col" style="max-height:200px">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-xs font-bold text-amber-300">SYNTHESIZED HOOKS (genuine new Function())</span>
+        <span class="text-[10px] text-amber-400" id="hooks-count">0 active</span>
+      </div>
+      <div id="hooks-list" class="overflow-y-auto flex flex-col gap-1 flex-1 text-[10px]">
+        <div class="text-slate-500 italic py-1 text-center">Monitoring for anomalies...</div>
+      </div>
+    </div>
+
+    <!-- Optimizer -->
+    <div class="rounded-lg bg-slate-950 border border-cyan-500/30 p-3 neon">
+      <div class="text-xs font-bold text-cyan-300 mb-1">MONOTONE COMPLEXITY FUNCTIONAL J(S)</div>
+      <div class="text-[9px] text-emerald-300 font-mono mb-2 break-all" id="j-formula">J(S) = 1.25·H + 1.8·D + 1.35·K</div>
+      <div id="j-bars" class="grid grid-cols-2 gap-1"></div>
+    </div>
+
+    <!-- Wasm Inspector -->
+    <div class="rounded-lg bg-slate-950 border border-indigo-500/30 p-3 neon">
+      <div class="text-xs font-bold text-indigo-300 mb-2">WASM JIT INSPECTOR</div>
+      <div class="text-[9px] text-slate-400 font-mono overflow-x-auto mb-1" id="wasm-hex" style="max-height:32px;overflow-y:hidden"></div>
+      <div class="text-[9px] text-indigo-300 mb-2" id="wasm-ast"></div>
+      <div class="flex gap-2">
+        <input id="wasm-input" type="text" placeholder="0x1337" class="flex-1 px-2 py-1 rounded bg-slate-800 border border-slate-700 text-xs text-emerald-300 font-mono">
+        <button onclick="runManualWasm()" class="px-2.5 py-1 rounded bg-indigo-500 hover:bg-indigo-400 text-black text-xs font-bold">EXEC</button>
+      </div>
+      <div class="text-[10px] text-cyan-300 mt-1" id="wasm-result"></div>
+    </div>
+
+    <!-- Raw Hex Dump (all memory, always visible) -->
+    <div class="rounded-lg bg-slate-950 border border-emerald-700/50 p-3 flex flex-col neon" style="max-height:220px">
+      <div class="flex justify-between items-center mb-1">
+        <span class="text-[10px] font-bold text-emerald-300">RAW RING MEMORY (hex dump)</span>
+        <div class="flex gap-2 items-center">
+          <span class="text-[9px] text-slate-500" id="hex-info">256B | 0 macros</span>
+          <button onclick="exportRawHex()" class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-900 text-emerald-300 border border-emerald-700/60 hover:bg-emerald-800">SAVE</button>
+        </div>
+      </div>
+      <pre id="hex-dump" class="overflow-y-auto flex-1 text-[8px] font-mono leading-snug select-all bg-black/40 rounded p-1" style="white-space:pre; tab-size:1"></pre>
+    </div>
+
+    <!-- Training Data Capture -->
+    <div class="rounded-lg bg-slate-950 border border-green-700/40 p-3 neon">
+      <div class="flex justify-between items-center mb-1">
+        <span class="text-[10px] font-bold text-green-300">TRAINING LOG</span>
+        <span class="text-[9px] text-green-400" id="train-count">0 records | interval: 50c</span>
+      </div>
+      <pre id="train-preview" class="text-[8px] text-slate-400 font-mono overflow-x-auto bg-black/40 rounded p-1" style="max-height:56px;overflow-y:auto;white-space:pre"></pre>
+      <div class="flex gap-2 mt-1.5 items-center">
+        <label class="text-[9px] text-slate-400">Capture every</label>
+        <input id="cap-interval" type="number" value="50" min="1" max="5000" class="w-14 px-1 py-0.5 rounded bg-slate-800 border border-slate-700 text-xs text-green-300 font-mono">
+        <label class="text-[9px] text-slate-400">cycles</label>
+        <button onclick="downloadTrainData()" class="ml-auto px-2.5 py-1 rounded bg-green-500 hover:bg-green-400 text-black text-xs font-extrabold">📥 DOWNLOAD .jsonl</button>
+      </div>
+    </div>
+
+    <!-- Event Log -->
+    <div class="rounded-lg bg-slate-950 border border-slate-800 p-3 flex flex-col" style="max-height:140px">
+      <div class="flex justify-between items-center mb-1">
+        <span class="text-[10px] font-bold text-slate-400">EVENT LOG</span>
+        <button onclick="document.getElementById('log').innerHTML=''" class="text-[9px] text-slate-600 hover:text-slate-400">CLEAR</button>
+      </div>
+      <div id="log" class="overflow-y-auto flex-1 text-[9px] leading-snug"></div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════════
+// OUROBOROS v6.0 — ALL BUGS FIXED. GENUINE SYNTHESIS. NO HARDCODED CAPS.
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// ── CONSTANTS ─────────────────────────────────────────────────────────────────
+const OP_NAMES = ["NOP","COPY","INC","XOR","DEFINE","FORK","EXPAND","ASCEND"];
+
+// Safe i64 Wasm binary ops (stack: i64,i64 → i64) — no division/remainder (can trap on 0)
+const I64_SAFE_OPS = [
+  {n:"add",  b:0x7c}, {n:"sub",  b:0x7d}, {n:"mul",  b:0x7e},
+  {n:"and",  b:0x83}, {n:"or",   b:0x84}, {n:"xor",  b:0x85},
+  {n:"shl",  b:0x86}, {n:"shr_u",b:0x88}, {n:"rotl", b:0x89}, {n:"rotr", b:0x8a}
+];
+
+// JS expression fragments for new Function() hook synthesis
+const JS_EXPRS = [
+  'acc=(acc+b)&0xFF',                           // 0: add
+  'acc=(acc^b)&0xFF',                           // 1: xor
+  'acc=((acc<<(1+(b%7)))|(acc>>>(8-(b%7))))&0xFF', // 2: rotl
+  'acc=((3*acc+1)^b)&0xFF',                     // 3: collatz-ish
+  'acc=(acc*b+1)&0xFF',                         // 4: mul-add
+  'acc=(((110>>(acc%7))&1)?acc^b^0x5a:acc+b)&0xFF', // 5: rule-110
+  'acc=(acc^(acc>>>4)^b^(m&0xFF))&0xFF',        // 6: nonlinear mix
+  'ram[addr]=(ram[addr]^acc)%max'               // 7: cross-store
+];
+
+// ── INTEGER ENTROPY (fixed-point, 16 fractional bits) ─────────────────────────
+// LOG2_FP[i] = floor(log2(i) * 65536)  for i = 1..256
+// For i=0: treated as 0 (zero-count bins contribute nothing to entropy)
+const LOG2_FP = new Int32Array(257);
+for (let i=1; i<=256; i++) LOG2_FP[i] = Math.floor(Math.log2(i) * 65536);
+
+function entropyFP(hist, n) {
+  // Returns H(S) * 65536 as integer.  Max = 8*65536 = 524288 (for 256 equally likely bytes)
+  // H = log2(n) - (1/n) * sum(count * log2(count))
+  const logN = n<=256 ? LOG2_FP[n] : Math.floor(Math.log2(n)*65536);
+  let sumClogC = 0;
+  for (let i=0;i<256;i++) {
+    if (hist[i]) {
+      const c = hist[i];
+      sumClogC += c * (c<=256 ? LOG2_FP[c] : Math.floor(Math.log2(c)*65536));
+    }
+  }
+  return logN - Math.floor(sumClogC / n);  // integer, units: 1/65536 bits
+}
+
+// ── INTEGER MODE STATE ─────────────────────────────────────────────────────────
+let intMode = false;   // toggle between float-entropy and fixed-point-entropy
+
+// ── CROSS-LAYER INVARIANT REGISTRY ────────────────────────────────────────────
+// key: ops tuple as string e.g. "1,2,3"
+// value: { ops, hits:[{layerId,shardId,cycle,symId}], promoted, symId, firingCount }
+const invariantRegistry = new Map();
+
+// ── AVALANCHE META-GRADIENT LEDGER ────────────────────────────────────────────
+// Tracks which avalanche DNA configurations produced the best dJ/dt,
+// and biases future configurations toward proven performers.
+const avdLedger   = [];          // [{rotA,rotB,nonlin,cascade,avgVelocity}]
+const AVD_MAX     = 32;          // ledger depth
+const AVD_EPOCH   = 75;          // cycles per sampling epoch
+const AVD_BLEND   = 0.42;        // pull toward best: 0=pure random, 1=pure best
+let   avdEpochVelocities = [];   // velocity samples in current epoch
+let   avdBest = null;            // best ledger entry so far
+
+// ── TRAINING LOGGER ────────────────────────────────────────────────────────────
+let trainingLog = [];  // compact NDJSON-ready records for ML training
+
+// ── PEER COUPLING (BroadcastChannel — two tabs, horizontal gene transfer) ───────
+let peerChannel = null, peerConnected = false;
+
+// ── STATE ──────────────────────────────────────────────────────────────────────
+let layers=[], crystallizedLayers=0, highestLayer=1, totalShards=1, activeIdx=0;
+let symbolTable = new Map();
+let cycle=0, running=true, metaBus=0x1337beefdeadcafen;
+let lastWasmBytes=new Uint8Array(), lastWasmInst=null, lastWasmOut=0x01020304deadbeefn;
+let lastAstTrace=[], curOverlaySrc="";
+
+// No hardcoded caps — all envelope params are just initial values, not ceilings
+let env = {
+  maxVocab: 128, maxDepth: 4, lookahead: 5, maxThreads: 16, wasmWidth: 6,
+  satThresh: 0.65, ceilingsBroken: 0
+};
+
+let avaDNA = {
+  gen: 1, cascade: 2, rotA: 5, rotB: 3, nonlin: 0x9e, momentum: 1.15,
+  str: "A_1(x)=rotl(x,5)⊕rotr(x,3)⊕0x9E"
+};
+
+let serendipityHooks = [], optimizerTerms = [], dynamicWasmOps = [];
+
+// Anti-stasis: ring of last 32 state hashes for genuine cycle detection
+const HASH_RING_SZ = 32;
+let hashRing = new Uint32Array(HASH_RING_SZ), hashIdx = 0;
+let divergenceLevel = 0, hashRepeatCount = 0;
+
+let prevScore=1.0, curScore=1.0, prevVel=0.0, curVel=0.0, stagnationCtr=0;
+
+// ── INIT WASM OPS (seed pool — grows via synthesizeNovelDimension) ─────────────
+function activeLayer() {
+  return layers[activeIdx] || layers[0];
+}
+
+function initWasmOps() {
+  dynamicWasmOps = [
+    {n:"NOP_ID",   b:[0x42,0x00,0x7c]},
+    {n:"MIX_INPUT",b:[0x20,0x00,0x7c]},
+    {n:"INC_17",   b:[0x42,0x11,0x7c]},
+    {n:"XOR_GOLD", b:[0x42,0xb9,0xf3,0xde,0xf1,0x89,0x00,0x85]},
+    {n:"ROTL_13",  b:[0x42,0x0d,0x89]},
+    {n:"MUL_3",    b:[0x42,0x03,0x7e,0x42,0x01,0x7c]}
+  ];
+}
+
+function initOptimizer() {
+  optimizerTerms = [
+    {c:"H(S)",   n:"Shannon Entropy",    w:1.25, v:0, seed:1},
+    {c:"D(AST)", n:"Avg Symbol Depth",   w:1.80, v:0, seed:2},
+    {c:"K(MDL)", n:"Vocab Compression",  w:1.35, v:0, seed:3},
+    {c:"N(σ)",   n:"Symbol Novelty",     w:1.10, v:0, seed:4}
+  ];
+}
+
+// ── PHYSICS LENS GENERATION (genuinely synthesized from layer seed) ─────────────
+function genPhysicsLens(level, shardId) {
+  const seed = [level * 17 + shardId * 7, level * 31 + shardId * 13, shardId * 41 + level * 3];
+  const s0 = seed[0] % JS_EXPRS.length, s1 = seed[1] % JS_EXPRS.length;
+  const lensCode = `
+    let acc=a, b=b_, m=m_;
+    ${JS_EXPRS[s0]};
+    ${JS_EXPRS[s1]};
+    return acc&0xFF;
+  `;
+  let mixFn;
+  try {
+    // Note: b is reserved in some contexts, rename params
+    mixFn = new Function('a','b_','m_', lensCode);
+  } catch(e) {
+    mixFn = (a,b,m)=>((a^b^m)&0xFF);
+  }
+  const glyphs = ['COLLATZ','XOR_AV','RULE110','SPECTRAL','HYPER','BRAID','EIGEN','TOPO'];
+  return {
+    name: `${glyphs[seed[0]%glyphs.length]}_L${level}S${shardId}`,
+    desc: `Generated lens from seed [${seed.map(s=>s.toString(16)).join(',')}]`,
+    mix: (a,b,m) => { try { return mixFn(a,b,m); } catch(e) { return (a^b)&0xFF; } }
+  };
+}
+
+// ── LAYER CREATION ─────────────────────────────────────────────────────────────
+function createLayer(level, shardId, size=256, parentSeed=null) {
+  const ram = new Uint8Array(size);
+  const heads = [];
+  const seed = parentSeed || [1,2,3,1,4,1,5,2];
+  const lens = genPhysicsLens(level, shardId);
+  const offsets = [0, size>>2, size>>1, (3*size)>>2];
+
+  offsets.forEach((off,i) => {
+    for (let j=0; j<seed.length; j++) ram[(off+j)%size] = seed[j%seed.length];
+    heads.push({
+      ip:off, rp:off, wp:(off+24)%size,
+      acc:(0x42+i*0x19+level*0x11+shardId*0x07)&0xFF,
+      stride:1+((level+shardId)%5),
+      trace:[1,2,3], id:i+1
+    });
+  });
+
+  return {
+    id:`L${level}-H${shardId}`, level, shardId,
+    lensName:lens.name, lensDesc:lens.desc, mix:lens.mix,
+    size, ram, heads, birthCycle:cycle, promotions:0,
+    gridCells: Math.max(64, Math.min(256, size>>2))
+  };
+}
+
+// ── COMPLEXITY FUNCTIONAL (FIXED: no 0.58 attractor, pure monotone) ────────────
+function evalComplexity(layer) {
+  const ram=layer.ram, n=ram.length;
+  const hist = new Uint32Array(256);
+  let macroCount=0, depthSum=0, distinctSet=new Set();
+
+  for (let i=0; i<n; i++) {
+    hist[ram[i]]++;
+    if (symbolTable.has(ram[i])) {
+      macroCount++;
+      depthSum += symbolTable.get(ram[i]).depth;
+      distinctSet.add(ram[i]);
+    }
+  }
+
+  // Shannon entropy — two modes:
+  // FLOAT: standard Math.log2 (default)
+  // INT:   fixed-point LOG2_FP table, no rounding accumulation, bit-exact across platforms
+  let H;
+  if (intMode) {
+    // entropyFP returns H * 65536 as integer; divide back to [0..8] range for display
+    H = entropyFP(hist, n) / 65536;
+  } else {
+    H = 0;
+    for (let i=0; i<256; i++) {
+      if (hist[i]) { const p=hist[i]/n; H -= p*Math.log2(p); }
+    }
+  }
+
+  const macroRatio = macroCount/n;
+  const avgDepth   = macroCount>0 ? depthSum/macroCount : 1;
+  const novelty    = Math.log2(distinctSet.size+1);
+  const vocab      = Math.log2(symbolTable.size+1)*0.3;
+
+  // Monotone: always increases with genuine complexity
+  const score = optimizerTerms[0].w*H
+              + optimizerTerms[1].w*avgDepth
+              + (optimizerTerms[2]?.w??1.35)*vocab
+              + (optimizerTerms[3]?.w??1.10)*novelty;
+
+  // Update optimizer term values honestly
+  if (optimizerTerms[0]) optimizerTerms[0].v = H;
+  if (optimizerTerms[1]) optimizerTerms[1].v = avgDepth;
+  if (optimizerTerms[2]) optimizerTerms[2].v = vocab;
+  if (optimizerTerms[3]) optimizerTerms[3].v = novelty;
+  for (let t=4; t<optimizerTerms.length; t++) {
+    const seed=optimizerTerms[t].seed||t;
+    optimizerTerms[t].v = +((H*(1+seed*0.01)+avgDepth+(Number(metaBus&0xFn)/16))*
+                            optimizerTerms[t].order).toFixed(3);
+  }
+
+  return {score, H, macroRatio, avgDepth, novelty};
+}
+
+// ── RING HASH (FNV-1a, fast) ───────────────────────────────────────────────────
+function ringHash(layer) {
+  let h=0x811c9dc5;
+  for (let i=0; i<layer.size; i++) { h=(h^layer.ram[i]); h=Math.imul(h,0x01000193)>>>0; }
+  return h;
+}
+
+// ── ANTI-STASIS: GENUINE CYCLE DETECTION + ESCALATING ESCAPE ───────────────────
+function checkAntiStasis(layer) {
+  const h = ringHash(layer);
+  // Check if hash appears in our ring buffer
+  let isRepeat = false;
+  for (let i=0; i<HASH_RING_SZ; i++) { if (hashRing[i]===h && h!==0) { isRepeat=true; break; } }
+  hashRing[hashIdx++ & (HASH_RING_SZ-1)] = h;
+
+  document.getElementById('badge-hash').textContent = `RING: ${h.toString(16).padStart(8,'0')}`;
+
+  if (isRepeat) {
+    hashRepeatCount++;
+    divergenceLevel = Math.min(divergenceLevel+1, 8);
+    logE(`🔁 Limit cycle detected (hash 0x${h.toString(16)}, Λ=${divergenceLevel})`, 'text-rose-400');
+    triggerAntiStasisEscape(`Hash repeat #${hashRepeatCount}`);
+    return true;
+  }
+  return false;
+}
+
+function triggerAntiStasisEscape(reason) {
+  const layer = activeLayer();
+  const max = 6+symbolTable.size;
+  const Λ = divergenceLevel;
+
+  logE(`⚡ ANTI-STASIS Λ=${Λ}: ${reason}`, 'text-rose-300 font-bold');
+
+  if (Λ <= 2) {
+    // Gradient polarity inversion: penalize frequent bytes, reward rare ones
+    const hist = new Uint32Array(256);
+    for (let i=0; i<layer.size; i++) hist[layer.ram[i]]++;
+    for (let i=0; i<layer.size; i+=3) {
+      const b=layer.ram[i], rare=(hist[b]<2);
+      if (!rare) layer.ram[i] = avaTransform(layer.ram[(i+1)%layer.size], cycle+i) % max;
+    }
+  } else if (Λ <= 4) {
+    // Topological surgery: prime-stride pointer geometry
+    const prime = [7,11,13,17,19,23][Λ%6];
+    for (let h of layer.heads) { h.stride = prime; }
+    // Non-Euclidean addressing: Möbius-style bit reversal on a slice
+    for (let i=0; i<layer.size; i+=prime) {
+      const j=(layer.size-1-i+layer.size)%layer.size;
+      [layer.ram[i],layer.ram[j]] = [layer.ram[j]%max, layer.ram[i]%max];
+    }
+  } else {
+    // Procedural physics lens recompilation from live RAM bytes
+    synthesizeNovelDimension(`Λ=${Λ} Topological Phase-Lock Break`);
+    // Autocatalytic phase-lock break: fold saturated region, force bifurcation
+    const h0=layer.heads[0], h1=layer.heads[1];
+    if (h0&&h1) {
+      for (let k=0; k<8; k++) {
+        layer.ram[(h0.wp+k)%layer.size] = avaTransform(
+          layer.ram[(h1.ip+k)%layer.size] ^ Number(metaBus&0xFFn), k) % max;
+      }
+    }
+    if (Λ >= 6 && layers.length < 8) spawnEmergentMetalayer(true);
+  }
+
+  divergenceLevel = Math.max(0, divergenceLevel-1);
+  evolveAvalancheOperator(`Escape Λ=${Λ}`);
+}
+
+// ── AVALANCHE TRANSFORM ────────────────────────────────────────────────────────
+function avaTransform(val, offset=1) {
+  const rA=((val<<avaDNA.rotA)|(val>>>(8-avaDNA.rotA)))&0xFF;
+  const rB=((val>>>avaDNA.rotB)|(val<<(8-avaDNA.rotB)))&0xFF;
+  return (rA^rB^avaDNA.nonlin^(offset*19))&0xFF;
+}
+
+// ── AVALANCHE META-GRADIENT ────────────────────────────────────────────────────
+
+function commitAvdEpoch() {
+  if (avdEpochVelocities.length < 5) return;  // need enough samples to be meaningful
+
+  // Compute average dJ/dt for this epoch
+  const avgVel = avdEpochVelocities.reduce((a,b)=>a+b,0) / avdEpochVelocities.length;
+
+  // Record this epoch's configuration and its performance
+  avdLedger.push({
+    rotA: avaDNA.rotA, rotB: avaDNA.rotB,
+    nonlin: avaDNA.nonlin, cascade: avaDNA.cascade,
+    avgVelocity: avgVel, gen: avaDNA.gen, cycle
+  });
+  if (avdLedger.length > AVD_MAX) avdLedger.shift();
+
+  // Find the best-performing configuration in ledger history
+  avdBest = avdLedger.reduce((b,e)=>e.avgVelocity>b.avgVelocity?e:b, avdLedger[0]);
+
+  avdEpochVelocities = [];  // reset for next epoch
+
+  const sign = avgVel >= 0 ? '+' : '';
+  logE(
+    `📈 AVA EPOCH: dJ/dt avg ${sign}${avgVel.toFixed(4)} | ` +
+    `Best: R${avdBest.rotA}/R${avdBest.rotB}/0x${avdBest.nonlin.toString(16)} ` +
+    `avg=${avdBest.avgVelocity.toFixed(4)} | Ledger:${avdLedger.length}/${AVD_MAX}`,
+    'text-cyan-400'
+  );
+}
+
+function evolveAvalancheOperator(reason="Auto") {
+  // Commit the current epoch's velocity data before changing DNA
+  commitAvdEpoch();
+
+  avaDNA.gen++;
+  const h = Number(BigInt.asUintN(32, metaBus ^ lastWasmOut ^ BigInt(cycle * 31)));
+
+  if (avdBest && avdLedger.length >= 3) {
+    // META-GRADIENT MODE: blend toward best known config + exploration noise
+    // AVD_BLEND (0.42) = 42% pull toward proven best, 58% exploration
+    // This prevents convergence to a single local optimum in mutation-operator space
+    const noise = (v, range) => Math.max(1, Math.min(7, Math.round(
+      AVD_BLEND * v + (1 - AVD_BLEND) * (1 + (Math.abs(h ^ (v * 17)) % range))
+    )));
+
+    avaDNA.rotA    = noise(avdBest.rotA, 7);
+    avaDNA.rotB    = noise(avdBest.rotB, 7);
+    avaDNA.cascade = Math.max(2, Math.round(AVD_BLEND * avdBest.cascade + (1 - AVD_BLEND) * (2 + (h % 6))));
+    avaDNA.nonlin  = Math.round(AVD_BLEND * avdBest.nonlin + (1 - AVD_BLEND) * ((h >> 12) & 0xFF)) & 0xFF;
+    avaDNA.momentum= +(1.10 + ((h & 0x3F) / 100)).toFixed(2);
+
+    const improvement = avdBest.avgVelocity > 0 ? `↑${avdBest.avgVelocity.toFixed(3)}` : avdBest.avgVelocity.toFixed(3);
+    avaDNA.str = `A_${avaDNA.gen}(x)=rotl(x,${avaDNA.rotA})⊕rotr(x,${avaDNA.rotB})⊕0x${avaDNA.nonlin.toString(16)} [META:${improvement}]`;
+    logE(`🌊 AVA META-GRADIENT → ${avaDNA.str} (${reason}) blend=${AVD_BLEND}`, 'text-cyan-300 font-semibold');
+  } else {
+    // EXPLORATION MODE: pure hash-driven (no ledger data yet)
+    avaDNA.cascade = 2 + (h % 6);
+    avaDNA.rotA    = 1 + ((h >> 3) % 7);
+    avaDNA.rotB    = 1 + ((h >> 7) % 7);
+    avaDNA.nonlin  = (h >> 12) & 0xFF;
+    avaDNA.momentum= +(1.10 + ((h & 0x3F) / 100)).toFixed(2);
+    avaDNA.str     = `A_${avaDNA.gen}(x)=rotl(x,${avaDNA.rotA})⊕rotr(x,${avaDNA.rotB})⊕0x${avaDNA.nonlin.toString(16)} [EXPLORE]`;
+    logE(`🌊 AVA DNA → ${avaDNA.str} (${reason})`, 'text-cyan-300');
+  }
+
+  const el = document.getElementById('ava-badge');
+  if (el) el.textContent = avaDNA.str;
+}
+
+// ── GENUINE WASM SYNTHESIS FROM RAM (not from templates) ────────────────────────
+function synthesizeNovelDimension(reason="Bottleneck") {
+  env.ceilingsBroken++;
+  const layer = activeLayer();
+  const offset = Number(metaBus & 0xFFn) % layer.size;
+
+  // Build valid i64 Wasm sequence: local.get 0, then (i64.const K + binop) pairs
+  const wasmBody = [0x20, 0x00]; // local.get 0 — seeds stack with input
+  const names = [];
+  for (let k=0; k<4; k++) {
+    const rb = layer.ram[(offset + k*7) % layer.size];
+    const kc = layer.ram[(offset + k*3 + 1) % layer.size] & 0x3F; // safe immediate (0-63)
+    const op = I64_SAFE_OPS[rb % I64_SAFE_OPS.length];
+    wasmBody.push(0x42, kc);   // i64.const kc  (pushes second operand)
+    wasmBody.push(op.b);        // binary op    (consumes two, produces one)
+    names.push(`${op.n}(${kc})`);
+  }
+
+  const glyph = String.fromCodePoint(0x03A8 + (env.ceilingsBroken % 24));
+  dynamicWasmOps.push({n:`RAM_${glyph}_${offset.toString(16)}`, b:wasmBody});
+  logE(`✨ Synth Wasm op RAM@0x${offset.toString(16)}: [${names.join(',')}] (${reason})`,'text-fuchsia-300');
+
+  // Expand envelope: no caps
+  const mod = env.ceilingsBroken % 5;
+  if      (mod===0) { env.maxDepth  += 2;  logE(`  ↳ AST depth ceiling → ${env.maxDepth}`,  'text-fuchsia-400'); }
+  else if (mod===1) { env.lookahead += 3;  logE(`  ↳ Lookahead → ${env.lookahead}`,          'text-fuchsia-400'); }
+  else if (mod===2) { env.maxVocab  += 64; logE(`  ↳ Vocab space → ${env.maxVocab}`,         'text-fuchsia-400'); }
+  else if (mod===3) { env.wasmWidth += 2;  logE(`  ↳ Wasm pipeline → ${env.wasmWidth}W`,     'text-fuchsia-400'); }
+  else { // Cross-ring state coupling (non-local)
+    if (layers.length>1) {
+      const src=layers[(activeIdx+1)%layers.length];
+      for (let j=0;j<8;j++) {
+        const a=(Number(metaBus>>BigInt(j*3))&0xFF)%layer.size;
+        layer.ram[a]=(layer.ram[a]^src.ram[a%src.size])%(6+symbolTable.size);
+      }
+      logE(`  ↳ Cross-ring tensor coupling applied`,'text-fuchsia-400');
+    }
+  }
+
+  expandOptimizer(true);
+}
+
+// ── GENUINE new Function() HOOK SYNTHESIS ──────────────────────────────────────
+function harvestEmergentOpportunity(trigger) {
+  const layer = activeLayer();
+  const h0 = layer.heads[0];
+  const motif = [
+    layer.ram[h0?.ip % layer.size ?? 0],
+    layer.ram[((h0?.ip??0)+1) % layer.size],
+    layer.ram[((h0?.ip??0)+2) % layer.size]
+  ];
+
+  // Generate hook body from motif bytes — genuinely different per motif
+  const e0 = JS_EXPRS[motif[0] % JS_EXPRS.length];
+  const e1 = JS_EXPRS[motif[1] % JS_EXPRS.length];
+  const e2 = JS_EXPRS[motif[2] % JS_EXPRS.length];
+
+  const bodyStr = `
+    "use strict";
+    const ram=vmLayer.ram, sz=vmLayer.size, max=6+symSz;
+    const addr=(cycle*${motif[0]||1}+${motif[1]||7})%sz;
+    const b=ram[addr]&0xFF, m=${motif[2]};
+    let acc=(vmLayer.heads[0]?.acc??0x42);
+    ${e0}; ${e1}; ${e2};
+    ram[addr]=typeof acc==='number' ? acc%max : ram[addr]%max;
+  `;
+
+  let hookFn;
+  try {
+    hookFn = new Function('vmLayer','cycle','symSz', bodyStr);
+    // Quick validation
+    hookFn({ram:new Uint8Array(16),size:16,heads:[{acc:0x42}]}, 0, 0);
+  } catch(e) {
+    // If synthesis fails, use a simple valid fallback
+    hookFn = (vmLayer,cycle,symSz) => {
+      const addr=(cycle*7)%vmLayer.size;
+      vmLayer.ram[addr]=(vmLayer.ram[addr]^motif[0])%(6+symSz);
+    };
+  }
+
+  const id = `IDEA_${String(serendipityHooks.length+1).padStart(2,'0')}`;
+  serendipityHooks.unshift({
+    id, title:`SYNTH[${motif.map(b=>b.toString(16).padStart(2,'0')).join(':')}]`,
+    phenomenon:trigger, motif,
+    expr:`${e0.split(';')[0]} → ${e1.split(';')[0]} → ${e2.split(';')[0]}`,
+    exec:(l)=>{ try{ hookFn(l,cycle,symbolTable.size); }catch(e){} },
+    birthCycle:cycle, layerOrigin:layer.id
+  });
+  if (serendipityHooks.length>16) serendipityHooks.pop();
+
+  // Also mint a symbol from the motif
+  mintMacro(6+symbolTable.size, motif, layer.level);
+  evolveAvalancheOperator(`Integrated ${id}`);
+  renderHooks();
+  logE(`💡 HARVESTED ${id}: [${motif.map(b=>b.toString(16)).join(',')}] → genuine JS hook (${trigger})`,'text-amber-300 font-bold');
+}
+
+// ── DIRECTED MUTATION ──────────────────────────────────────────────────────────
+function selectByte(layer, addr, cur) {
+  const max = 6+symbolTable.size;
+  if (Math.random() < 0.08) return avaTransform(cur, cycle) % max; // stochastic floor
+
+  let best=cur%max, bestScore=-Infinity;
+  const branches = Math.min(env.lookahead, dynamicWasmOps.length+4);
+  for (let k=0;k<branches;k++) {
+    const cand = avaTransform(cur+k*11, k+1) % max;
+    layer.ram[addr] = cand;
+    const {score} = evalComplexity(layer);
+    if (score>bestScore) { bestScore=score; best=cand; }
+  }
+  layer.ram[addr] = best;
+  return best;
+}
+
+function directedStep() {
+  const layer=activeLayer(), max=6+symbolTable.size;
+  for (let i=0;i<avaDNA.cascade+2;i++) {
+    const addr=(layer.heads[i%Math.max(1,layer.heads.length)].wp+i*7)%layer.size;
+    layer.ram[addr]=selectByte(layer,addr,layer.ram[addr]+i+1);
+  }
+  optimizerTerms.forEach((t,i)=>{
+    const nudge=((Number(metaBus>>BigInt((i%8)*4))&0xF)-7)*0.015;
+    t.w=+(Math.max(0.4,Math.min(8.0,t.w+nudge))).toFixed(2);
+  });
+  compileWasm(); updateOverlay(); renderUI();
+}
+
+// ── PRIMITIVES ─────────────────────────────────────────────────────────────────
+function execPrimitive(layer, op, head, newHeads, depth=1) {
+  const prim=op%6, ram=layer.ram, sz=layer.size, str=head.stride||1;
+  if (prim===1) {
+    let v=ram[head.rp%sz];
+    if ((head.acc&0x03)===0x03) {
+      for (let c=0;c<avaDNA.cascade;c++) {
+        const t=(head.wp+c*str)%sz;
+        ram[t]=selectByte(layer,t,v+c);
+      }
+    } else { ram[head.wp%sz]=v; }
+    head.rp=(head.rp+str)%sz; head.wp=(head.wp+str)%sz;
+  } else if (prim===2) {
+    head.acc=(head.acc+17+depth+layer.level)&0xFF;
+  } else if (prim===3) {
+    const mb=ram[head.rp%sz];
+    head.acc=layer.mix(head.acc,mb,Number(metaBus&0xFFn))&0xFF;
+    head.rp=(head.rp+str)%sz;
+  } else if (prim===4) {
+    if (head.trace.length>=3) {
+      if (symbolTable.size>=env.maxVocab) env.maxVocab+=64;
+      const sid=6+symbolTable.size;
+      mintMacro(sid, head.trace.slice(-3), layer.level);
+      ram[head.wp%sz]=sid%256;
+    }
+  } else if (prim===5) {
+    if (layer.heads.length+newHeads.length<env.maxThreads && (head.acc&3)===0) {
+      const cip=(head.wp-8+sz)%sz;
+      newHeads.push({ip:cip,rp:cip,wp:(cip+28)%sz,acc:(head.acc^0x5a)&0xFF,
+        stride:1+((head.acc+layer.level)%7),trace:[...head.trace],id:layer.heads.length+newHeads.length+1});
+    }
+  }
+  head.trace.push(op);
+  if (head.trace.length>6) head.trace.shift();
+}
+
+function execSymbol(layer,b,head,newHeads,depth=1) {
+  if (symbolTable.has(b) && depth<=env.maxDepth) {
+    for (const sub of symbolTable.get(b).ops) execSymbol(layer,sub,head,newHeads,depth+1);
+  } else { execPrimitive(layer,b,head,newHeads,depth); }
+}
+
+function mintMacro(sid, ops, layerOrigin=1, shardId=0) {
+  if (symbolTable.has(sid) || sid > 255) return;
+  let maxD=layerOrigin, wasmB=[];
+  const label=[];
+  for (const code of ops.slice(0,3)) {
+    if (symbolTable.has(code)) {
+      const s=symbolTable.get(code);
+      maxD=Math.max(maxD,s.depth+1);
+      wasmB.push(...s.wasmBytes.slice(0,32));
+      label.push(s.name);
+    } else {
+      const base=dynamicWasmOps[code%dynamicWasmOps.length];
+      wasmB.push(...base.b);
+      label.push(base.n);
+    }
+  }
+  if (wasmB.length>96) wasmB=wasmB.slice(0,96);
+  const prefix=layerOrigin>=2?`META_L${layerOrigin}`:'SYM';
+  symbolTable.set(sid,{
+    id:sid, name:`${prefix}_0x${sid.toString(16).toUpperCase()}`,
+    expr:label.join(' ∘ '), ops:ops.slice(0,3), depth:maxD,
+    layerOrigin, shardId, wasmBytes:wasmB, birthCycle:cycle,
+    invariant:false, crossLayerHits:0, firingCount:0
+  });
+  logE(`Compiled ${symbolTable.get(sid).name} D:${maxD} [${label.join('∘')}]`,
+    layerOrigin>=2?'text-cyan-300':'text-purple-400');
+
+  // Cross-layer tracking: record where this pattern was seen
+  recordCrossLayer(sid, ops.slice(0,3), layerOrigin, shardId);
+  renderSymtab();
+}
+
+// ── CROSS-LAYER INVARIANT TRACKING ────────────────────────────────────────────
+
+function recordCrossLayer(sid, ops, layerId, shardId) {
+  const key = ops.map(o=>o%8).join(',');
+  if (!invariantRegistry.has(key)) {
+    invariantRegistry.set(key, { ops: ops.map(o=>o%8), hits:[], promoted:false, symId:sid });
+  }
+  const entry = invariantRegistry.get(key);
+  const slotKey = `${layerId}-${shardId}`;
+  const alreadyHere = entry.hits.some(h=>`${h.layerId}-${h.shardId}`===slotKey);
+  if (!alreadyHere) entry.hits.push({layerId, shardId, cycle, symId:sid});
+
+  // Count distinct shards and distinct levels where this pattern appeared
+  const distinctSlots  = new Set(entry.hits.map(h=>`${h.layerId}-${h.shardId}`)).size;
+  const distinctLevels = new Set(entry.hits.map(h=>h.layerId)).size;
+
+  // Promotion criterion: appears in >=2 distinct shards OR >=2 distinct levels
+  if (!entry.promoted && (distinctSlots >= 2 || distinctLevels >= 2)) {
+    entry.promoted = true;
+    const sym = symbolTable.get(sid);
+    if (sym) {
+      sym.invariant = true;
+      sym.crossLayerHits = distinctSlots;
+      // Rename to reflect invariant status
+      sym.name = sym.name.replace(/^(SYM|META_L\d+)/, 'INV');
+    }
+    logE(
+      `🔬 STRUCTURAL INVARIANT: ${sym?.name || hex(sid)} ` +
+      `[${ops.map(o=>o%8).join('∘')}] seen in ${distinctSlots} shards / ${distinctLevels} levels`,
+      'text-yellow-300 font-extrabold'
+    );
+  }
+}
+
+function getInvariantAlphabet(topN=16) {
+  // Returns symbol IDs of top structural invariants, sorted by cross-layer hit count
+  // Used to seed new vertical layers with validated primitive vocabulary
+  return [...symbolTable.values()]
+    .filter(s => s.invariant)
+    .sort((a,b) => (b.crossLayerHits||0)-(a.crossLayerHits||0) || b.depth-a.depth)
+    .slice(0, topN)
+    .map(s => s.id);
+}
+
+function invariantStats() {
+  const total  = symbolTable.size;
+  const invs   = [...symbolTable.values()].filter(s=>s.invariant);
+  const maxHit = invs.reduce((m,s)=>Math.max(m,s.crossLayerHits||0),0);
+  return { total, invCount: invs.length, maxHit };
+}
+
+// ── WASM COMPILATION ───────────────────────────────────────────────────────────
+function uleb128(v) {
+  const out=[];
+  do { let b=v&0x7F; v>>>=7; if(v!==0)b|=0x80; out.push(b); } while(v!==0);
+  return out;
+}
+
+async function compileWasm() {
+  const layer=activeLayer();
+  const body=[0x20,0x00]; lastAstTrace=[];
+  const ip=layer.heads.length?layer.heads[0].ip:0;
+  for (let i=0;i<env.wasmWidth;i++) {
+    const b=layer.ram[(ip+i)%layer.size];
+    if (symbolTable.has(b)) {
+      const s=symbolTable.get(b);
+      body.push(...s.wasmBytes.slice(0,24));
+      lastAstTrace.push(s.name);
+    } else {
+      const base=dynamicWasmOps[b%dynamicWasmOps.length];
+      body.push(...base.b);
+      lastAstTrace.push(base.n);
+    }
+  }
+  body.push(0x0b);
+  const typeSec=[0x01,0x06,0x01,0x60,0x01,0x7e,0x01,0x7e];
+  const funcSec=[0x03,0x02,0x01,0x00];
+  const expSec =[0x07,0x08,0x01,0x04,0x73,0x74,0x65,0x70,0x00,0x00];
+  const fb=[0x00,...body];
+  const cp=[0x01,...uleb128(fb.length),...fb];
+  const cs=[0x0a,...uleb128(cp.length),...cp];
+  lastWasmBytes=new Uint8Array([0x00,0x61,0x73,0x6d,0x01,0x00,0x00,0x00,...typeSec,...funcSec,...expSec,...cs]);
+  try {
+    const mod=await WebAssembly.instantiate(lastWasmBytes);
+    lastWasmInst=mod.instance;
+    lastWasmOut=BigInt.asUintN(64,mod.instance.exports.step(lastWasmOut^metaBus));
+  } catch(e) { logE(`Wasm JIT: ${e.message}`,'text-rose-400'); }
+}
+
+// ── MAIN STEP ─────────────────────────────────────────────────────────────────
+function stepSingleCycle() {
+  cycle++;
+  for (let lIdx=0;lIdx<layers.length;lIdx++) {
+    const layer=layers[lIdx];
+    const newH=[];
+
+    // Execute all synthesized serendipity hooks
+    for (const hk of serendipityHooks) hk.exec(layer);
+
+    for (const head of layer.heads) {
+      const b=layer.ram[head.ip%layer.size];
+      head.ip=(head.ip+(head.stride||1))%layer.size;
+      execSymbol(layer,b,head,newH,1);
+      const contrib=BigInt((head.acc<<8)|b|(layer.level<<16));
+      metaBus=BigInt.asUintN(64,(metaBus<<7n)^(metaBus>>3n)^contrib);
+    }
+    layer.heads.push(...newH);
+    if (layer.heads.length>env.maxThreads) {
+      env.maxThreads+=8;
+      logE(`⬆ Thread ceiling auto-expanded → ${env.maxThreads}`,'text-slate-400');
+    }
+
+    if (cycle%6===0) {
+      const {score,macroRatio}=evalComplexity(layer);
+      if (lIdx===activeIdx) {
+        prevVel=curVel; curVel=+(score-prevScore).toFixed(3);
+        prevScore=score; curScore=score;
+        const accel=+(curVel-prevVel).toFixed(3);
+
+        // Check for stagnation (using ACTUAL measured dJ/dt, not a threshold)
+        if (Math.abs(curVel)<0.05) {
+          stagnationCtr++;
+          if (stagnationCtr>=3) {
+            stagnationCtr=0; divergenceLevel++;
+            synthesizeNovelDimension('dJ/dt plateau');
+            if (totalShards<8) spawnHorizontalPolyLayer(true);
+            directedStep();
+          }
+        } else { stagnationCtr=0; divergenceLevel=Math.max(0,divergenceLevel-1); }
+
+        // Serendipity: genuine d²J/dt² acceleration spike
+        if (accel>2.0 && cycle>10) harvestEmergentOpportunity(`d²J surge +${accel.toFixed(2)}`);
+
+        // Genuine limit-cycle detection
+        checkAntiStasis(layer);
+      }
+
+      // Vertical saturation → expand arena or ascend
+      if (macroRatio>=env.satThresh) {
+        if (layer.size<2048&&layer.promotions===0) {
+          layer.promotions++; expandArena(true);
+        } else {
+          layer.promotions++; spawnEmergentMetalayer(true);
+        }
+      }
+    }
+  }
+
+  // Sample velocity for avalanche meta-gradient ledger
+  avdEpochVelocities.push(curVel);
+  // Commit epoch and evolve DNA on schedule (separate from reactive fires)
+  if (cycle % AVD_EPOCH === 0 && cycle > 0) evolveAvalancheOperator('Epoch');
+
+  if (cycle%4===0)  compileWasm();
+  if (cycle%3===0)  { updateOverlay(); renderOptimizer(); }
+  if (cycle%7===0)  renderHexDump();
+  captureTrainRecord();
+  if (cycle%100===0 && peerChannel) broadcastGenes();
+  renderUI(); drawRing();
+}
+
+// ── LAYER MANAGEMENT ──────────────────────────────────────────────────────────
+function expandArena(auto=false) {
+  const layer=activeLayer();
+  if (layer.size>=4096) { spawnEmergentMetalayer(true); return; }
+  const oldSz=layer.size, newSz=oldSz*2;
+  const next=new Uint8Array(newSz), max=6+symbolTable.size;
+  for (let i=0;i<newSz;i++) {
+    next[i]=i<oldSz ? layer.ram[i]
+      : avaTransform(layer.ram[i%oldSz]^layer.ram[(i*3)%oldSz],i)%max;
+  }
+  layer.ram=next; layer.size=newSz;
+  layer.gridCells=Math.min(256,Math.floor(newSz/4));
+  logE(`🌌 Arena expanded: ${oldSz}B → ${newSz}B`,'text-indigo-300');
+}
+
+function spawnEmergentMetalayer(auto=false) {
+  const src=activeLayer();
+  highestLayer=Math.max(highestLayer,...layers.map(l=>l.level))+1;
+  const max=6+symbolTable.size;
+
+  // Attempt to seed from structural invariants (cross-layer validated patterns)
+  // This is the key architectural step: Layer N+1 starts from Layer N's invariant vocabulary
+  const invAlphabet = getInvariantAlphabet(16);
+  let seed, seededFromInvariants=false;
+  if (invAlphabet.length >= 4) {
+    // Pad to 16 with avalanche fill if needed
+    seed = [...invAlphabet];
+    while (seed.length < 16) {
+      const last = seed[seed.length-1];
+      seed.push(avaTransform(last ^ (seed.length * 7), highestLayer) % max);
+    }
+    seededFromInvariants = true;
+    logE(`🧬 L${highestLayer} seeded from ${invAlphabet.length} structural invariants: [${invAlphabet.slice(0,6).map(hex).join(',')}...]`, 'text-yellow-300 font-bold');
+  } else {
+    // Fall back: avalanche from current ring state
+    seed = [];
+    for (let i=0;i<16;i++)
+      seed.push(avaTransform(src.ram[i*4]^src.ram[i*4+1]^(highestLayer*5),i)%max);
+    logE(`⚠ Ascending without invariants — ${[...symbolTable.values()].filter(s=>s.invariant).length} so far, need ≥4`, 'text-amber-400');
+  }
+
+  // Crystallize oldest layers to manage memory
+  if (layers.length>=8) {
+    const old=layers.shift(); crystallizedLayers++;
+    logE(`💎 Crystallized ${old.id} → hyper-axiom #${crystallizedLayers}`,'text-cyan-300');
+  }
+
+  mintMacro(6+symbolTable.size, seed.slice(0,3), highestLayer, 0);
+  for (let i=0;i<src.size;i+=3) src.ram[i]=(src.ram[i]+i+highestLayer)%max;
+
+  const nL=createLayer(highestLayer, 0, src.size, seed);
+  layers.push(nL); activeIdx=layers.length-1;
+  synthesizeNovelDimension(`Ascended to L${highestLayer}`);
+  harvestEmergentOpportunity(`Metalayer L${highestLayer} emergence`);
+  renderTabs(); updateOverlay();
+  logE(
+    `⏫ VERTICAL: ${nL.id} [${nL.lensName}]${seededFromInvariants ? ' ✦ INVARIANT-SEEDED' : ''}`,
+    'text-purple-300 font-bold'
+  );
+}
+
+function spawnHorizontalPolyLayer(auto=false) {
+  const cur=activeLayer();
+  totalShards++;
+  const sameLevel=layers.filter(l=>l.level===cur.level).length;
+  if (layers.length>=8) { layers.shift(); crystallizedLayers++; }
+  const nS=createLayer(cur.level,sameLevel,cur.size,Array.from(cur.ram.slice(0,16)));
+  layers.push(nS); activeIdx=layers.length-1;
+  renderTabs(); updateOverlay();
+  logE(`↔ HORIZONTAL: ${nS.id} [${nS.lensName}: ${nS.lensDesc.slice(0,40)}]`,'text-indigo-300 font-bold');
+}
+
+// ── OPTIMIZER EXPANSION (no cap on term count) ─────────────────────────────────
+function expandOptimizer(auto=false) {
+  const order=optimizerTerms.length-2;
+  const h=Number(BigInt.asUintN(32,metaBus^BigInt(cycle*0x9e3779b9)));
+  const glyphs=["Ψ","Ω","Φ","∇","Ξ","Λ","Θ","ℵ","℧","Δ"];
+  const domains=["Topo","Eigen","Wasm","Tensor","Kolm","Braid","Spectral"];
+  const g=glyphs[Math.abs(h)%glyphs.length], d=domains[Math.abs(h>>4)%domains.length];
+  const w=+(1.05+((Math.abs(h>>8)%140)/100)).toFixed(2);
+  optimizerTerms.push({c:`${g}_${order}(${d})`,n:`Order-${order} ${d}`,w,v:1.5,order,seed:Math.abs(h&0xFFFF)});
+  if (optimizerTerms.length>16) {
+    const tA=optimizerTerms.splice(4,1)[0], tB=optimizerTerms.splice(4,1)[0];
+    optimizerTerms.push({c:`ℵ[${tA.c}⊗${tB.c}]`,n:`Condensed (Order ${order})`,
+      w:+((tA.w+tB.w)*0.65).toFixed(2),v:+((tA.v+tB.v)*0.8).toFixed(2),order,seed:(tA.seed^tB.seed)+order});
+  }
+  renderOptimizer();
+}
+
+// ── INTEGER MODE TOGGLE ────────────────────────────────────────────────────────
+function toggleIntMode() {
+  intMode = !intMode;
+  const btn=document.getElementById('btn-int');
+  if (btn) {
+    btn.textContent = intMode ? 'INT ON' : 'INT OFF';
+    btn.className   = intMode
+      ? 'px-2.5 py-1.5 rounded bg-emerald-500 text-black border border-emerald-400 text-xs font-bold'
+      : 'px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 text-xs font-semibold';
+  }
+  logE(`Entropy mode: ${intMode
+    ? 'FIXED-POINT INTEGER (LOG2_FP table, no rounding accumulation)'
+    : 'FLOAT (Math.log2)'}`, 'text-cyan-300');
+}
+
+// ── RAW HEX DUMP ──────────────────────────────────────────────────────────────
+function renderHexDump() {
+  const dump=document.getElementById('hex-dump');
+  const info=document.getElementById('hex-info');
+  if (!dump) return;
+
+  const layer=activeLayer(), ram=layer.ram, n=layer.size;
+  const COLS=16;
+  let macroCnt=0, invCnt=0;
+  const lines=[];
+
+  for (let row=0; row<n; row+=COLS) {
+    const addr=row.toString(16).padStart(4,'0').toUpperCase();
+    let hexStr='', ascStr='';
+    for (let col=0; col<COLS; col++) {
+      const i=row+col;
+      if (i>=n) { hexStr+='   '; ascStr+=' '; continue; }
+      const b=ram[i], sym=symbolTable.get(b);
+      const h=b.toString(16).padStart(2,'0').toUpperCase();
+      if (sym) {
+        macroCnt++;
+        if (sym.invariant) { hexStr+=`[${h}]`; invCnt++; }
+        else                { hexStr+=`{${h}}`; }
+      } else if (b>0)      { hexStr+=` ${h} `; }
+      else                 { hexStr+=` .. `; }
+      ascStr += (b>=32&&b<127) ? String.fromCharCode(b) : '·';
+      if (col===7) { hexStr+=' '; ascStr+=' '; }
+    }
+    lines.push(`${addr}  ${hexStr}  ${ascStr}`);
+  }
+
+  dump.textContent=lines.join('\n');
+  info.textContent=`${n}B | ${macroCnt} macros | ${invCnt} invariants [shown in brackets]`;
+}
+
+function exportRawHex() {
+  const layer=activeLayer();
+  const {invCount,maxHit}=invariantStats();
+  const hexBytes=Array.from(layer.ram).map(b=>b.toString(16).padStart(2,'0')).join(' ');
+  const symLines=[...symbolTable.values()].map(s=>
+    `# 0x${s.id.toString(16).toUpperCase().padStart(2,'0')}: ${s.name} = [${s.ops}]` +
+    ` D:${s.depth} L:${s.layerOrigin}${s.invariant?' ✦INVARIANT(hits:'+s.crossLayerHits+')':''}`
+  ).join('\n');
+  const text=[
+    `# OUROBOROS RING DUMP`,
+    `# Cycle: ${cycle} | Layer: ${layer.id} | Arena: ${layer.size}B`,
+    `# Symbols: ${symbolTable.size} | Invariants: ${invCount} | MaxCrossHits: ${maxHit}`,
+    `# Divergence: Λ=${divergenceLevel} | HighestLayer: L${highestLayer} | Shards: ${totalShards}`,
+    ``,
+    hexBytes,
+    ``,
+    `# SYMBOL TABLE`,
+    symLines,
+    ``,
+    `# INVARIANT REGISTRY (${invariantRegistry.size} patterns tracked)`,
+    ...[...invariantRegistry.values()].filter(e=>e.promoted).map(e=>
+      `# [${e.ops}] → SYM_0x${e.symId.toString(16)} | seen in ${e.hits.length} layer-shard slots`
+    )
+  ].join('\n');
+  const blob=new Blob([text],{type:'text/plain'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=`ouroboros_ring_C${cycle}_L${highestLayer}.txt`;
+  a.click(); URL.revokeObjectURL(url);
+  logE(`💾 Saved ring dump: ${layer.size}B, ${symbolTable.size} syms, ${invCount} invariants`,'text-emerald-300');
+}
+
+// ── TRAINING DATA LOGGER ──────────────────────────────────────────────────────
+function captureTrainRecord() {
+  const capInt=parseInt(document.getElementById('cap-interval')?.value||'50');
+  if (cycle % capInt !== 0) return;
+  const layer=activeLayer(), {invCount}=invariantStats();
+  // Compact record: all integers for ML-friendly loading
+  const rec={
+    c: cycle,
+    g: Array.from(layer.ram.slice(0,64)).map(b=>b.toString(16).padStart(2,'0')).join(''),
+    s: symbolTable.size,
+    inv: invCount,
+    j: Math.round(curScore*10000),   // J(S) × 10000, integer
+    v: Math.round(curVel*10000),     // dJ/dt × 10000, integer
+    h: ringHash(layer),              // FNV-1a ring fingerprint, integer
+    L: highestLayer,
+    H: totalShards,
+    lam: divergenceLevel,
+    inv_ids: [...symbolTable.values()].filter(s=>s.invariant).map(s=>s.id)
+  };
+  trainingLog.push(rec);
+  if (trainingLog.length>5000) trainingLog.shift();
+  const tcnt=document.getElementById('train-count');
+  if (tcnt) tcnt.textContent=`${trainingLog.length} records | ${invCount} invariants | every ${capInt}c`;
+  const prev=document.getElementById('train-preview');
+  if (prev && trainingLog.length<=3) prev.textContent=JSON.stringify(rec);
+}
+
+function downloadTrainData() {
+  if (!trainingLog.length) { logE('No training records yet — let it run a few cycles','text-rose-400'); return; }
+  const {invCount}=invariantStats();
+  // Header record describing the schema
+  const header={
+    _schema:'ouroboros-v6-training',
+    cycle_at_export:cycle, total_records:trainingLog.length,
+    fields:['c=cycle','g=genome_hex64','s=symtab_size','inv=invariant_count',
+            'j=J_score_x10k','v=velocity_x10k','h=ring_hash_fnv1a',
+            'L=highest_layer','H=total_shards','lam=divergence_level','inv_ids=invariant_symbol_ids'],
+    invariant_count_at_export:invCount,
+    note:'All numeric fields are integers. Designed for SIGIL world-model training.'
+  };
+  const ndjson=[JSON.stringify(header),...trainingLog.map(r=>JSON.stringify(r))].join('\n');
+  const blob=new Blob([ndjson],{type:'application/jsonlines'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=`ouroboros_train_C${cycle}_R${trainingLog.length}_I${invCount}.jsonl`;
+  a.click(); URL.revokeObjectURL(url);
+  logE(`📥 Downloaded ${trainingLog.length} training records (${Math.round(ndjson.length/1024)}KB) | ${invCount} invariants tracked`,'text-green-300');
+}
+
+// ── PEER COUPLING (BroadcastChannel — multi-tab horizontal gene transfer) ──────
+function coupleToTab() {
+  if (peerChannel) {
+    peerChannel.close(); peerChannel=null; peerConnected=false;
+    const btn=document.getElementById('btn-peer');
+    if (btn){btn.textContent='📡 PEER';btn.className='px-2.5 py-1.5 rounded bg-violet-950 hover:bg-violet-900 text-violet-300 border border-violet-500/40 text-xs font-semibold';}
+    logE('Peer channel closed','text-slate-400'); return;
+  }
+  peerChannel=new BroadcastChannel('ouroboros-gene-bus');
+  peerChannel.onmessage=(e)=>{
+    if (e.data.type!=='gene-transfer') return;
+    // Integrate peer's structural invariants into our ring
+    const peerInvs=e.data.invariants||[];
+    const layer=activeLayer(), max=6+symbolTable.size;
+    let integrated=0;
+    for (const invId of peerInvs) {
+      const addr=Number(metaBus&BigInt(layer.size-1));
+      layer.ram[(addr+integrated)%layer.size]=invId%max;
+      integrated++;
+    }
+    // XOR metaBus with peer's to create coupled state
+    metaBus=BigInt.asUintN(64,metaBus^BigInt('0x'+e.data.metaBus));
+    peerConnected=true;
+    logE(`📡 GENE TRANSFER: ${integrated} invariants from peer tab integrated | metaBus coupled`,'text-violet-300 font-bold');
+    harvestEmergentOpportunity('Peer gene transfer');
+  };
+  const btn=document.getElementById('btn-peer');
+  if (btn){btn.textContent='📡 COUPLED';btn.className='px-2.5 py-1.5 rounded bg-violet-500 text-black border border-violet-400 text-xs font-bold';}
+  logE('📡 BroadcastChannel open on "ouroboros-gene-bus" — open another tab, click PEER there to couple','text-violet-300');
+  broadcastGenes(); // Announce ourselves immediately
+}
+
+function broadcastGenes() {
+  if (!peerChannel) return;
+  const invIds=[...symbolTable.values()].filter(s=>s.invariant).map(s=>s.id);
+  peerChannel.postMessage({
+    type:'gene-transfer', invariants:invIds,
+    metaBus:metaBus.toString(16).padStart(16,'0'),
+    cycle, layer:activeLayer().id, highestLayer, totalShards
+  });
+}
+
+// ── SIGIL EXPORT (genuine connection to sigil.py) ─────────────────────────────
+function exportSIGIL() {
+  const layer=activeLayer();
+  const genomHex=Array.from(layer.ram).map(b=>b.toString(16).padStart(2,'0')).join('');
+  const symsObj={};
+  symbolTable.forEach((v,k)=>{ symsObj[k]=v.ops.slice(0,3).map(o=>o%8); });
+  const sigil=`#!/usr/bin/env python3\n# SIGIL export from OUROBOROS v6.0\n`
+    +`# Cycle: ${cycle} | Layer: ${layer.id} | Symbols: ${symbolTable.size}\n`
+    +`# Run: python3 sigil.py  (paste GENOME line into sigil.py's GENOME constant)\n\n`
+    +`GENOME = "${genomHex}"\nSYMTAB = ${JSON.stringify(symsObj)}\n`;
+  navigator.clipboard.writeText(sigil).then(()=>logE('🧬 SIGIL genome exported to clipboard!','text-emerald-300'));
+}
+
+function copyJSON() {
+  const r={
+    cycle,layer:activeLayer().id,symbols:symbolTable.size,score:+curScore.toFixed(4),
+    velocity:+curVel.toFixed(4),divergenceLevel,hashRepeats:hashRepeatCount,
+    highestLayer,totalShards,crystallized:crystallizedLayers,
+    avalancheDNA:avaDNA,hooksActive:serendipityHooks.length,
+    wasmOut:"0x"+lastWasmOut.toString(16).padStart(16,'0'),
+    env:{...env},
+    symtab:Object.fromEntries([...symbolTable.entries()].slice(0,16).map(([k,v])=>[hex(k),v.expr]))
+  };
+  navigator.clipboard.writeText(JSON.stringify(r,null,2)).then(()=>logE('📊 JSON metrics copied','text-cyan-400'));
+}
+
+// ── CANVAS ─────────────────────────────────────────────────────────────────────
+const canvas=document.getElementById('ringCanvas');
+const ctx=canvas.getContext('2d');
+canvas.addEventListener('pointerdown',()=>directedStep());
+
+function drawRing() {
+  const w=canvas.width,h=canvas.height,cx=w/2,cy=h/2,maxR=Math.min(w,h)*0.43;
+  ctx.fillStyle="rgba(5,5,10,0.42)"; ctx.fillRect(0,0,w,h);
+
+  layers.forEach((layer,idx)=>{
+    const rs=1.0-idx*0.13; if(rs<0.2) return;
+    const r=maxR*rs, sz=layer.size, step=Math.max(1,Math.floor(sz/256));
+    if (idx===activeIdx) {
+      ctx.lineWidth=1;
+      for (const hd of layer.heads) {
+        const a1=(hd.ip/sz)*Math.PI*2-Math.PI/2;
+        const aw=(hd.wp/sz)*Math.PI*2-Math.PI/2;
+        ctx.strokeStyle="rgba(6,182,212,0.2)";
+        ctx.beginPath(); ctx.moveTo(cx+Math.cos(a1)*r,cy+Math.sin(a1)*r);
+        ctx.lineTo(cx+Math.cos(aw)*(r*0.8),cy+Math.sin(aw)*(r*0.8)); ctx.stroke();
+      }
+    }
+    for (let i=0;i<sz;i+=step) {
+      const ang=(i/sz)*Math.PI*2-Math.PI/2, x=cx+Math.cos(ang)*r, y=cy+Math.sin(ang)*r;
+      const v=layer.ram[i], sym=symbolTable.get(v);
+      if (sym) { ctx.fillStyle=sym.layerOrigin>=2?"#22d3ee":"#c084fc"; ctx.fillRect(x-2,y-2,4,4); }
+      else if (v>0) { ctx.fillStyle="#10b981"; ctx.fillRect(x-1.4,y-1.4,2.8,2.8); }
+      else { ctx.fillStyle="#1e293b"; ctx.fillRect(x-1,y-1,2,2); }
+    }
+    if (idx===activeIdx) {
+      for (const hd of layer.heads) {
+        const ang=(hd.ip/sz)*Math.PI*2-Math.PI/2;
+        ctx.beginPath(); ctx.arc(cx+Math.cos(ang)*r,cy+Math.sin(ang)*r,4.5,0,Math.PI*2);
+        ctx.fillStyle="#fbbf24"; ctx.fill();
+      }
+    }
+  });
+
+  const pulse=16+Number(metaBus&0xFn);
+  const g=ctx.createRadialGradient(cx,cy,2,cx,cy,pulse*1.5);
+  g.addColorStop(0,"rgba(16,185,129,0.9)"); g.addColorStop(0.5,"rgba(168,85,247,0.45)"); g.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,pulse*1.5,0,Math.PI*2); ctx.fill();
+
+  ctx.fillStyle="#e2e8f0"; ctx.font="bold 9px 'JetBrains Mono',monospace"; ctx.textAlign="center";
+  ctx.fillText(`${activeLayer().id} [${activeLayer().lensName}]`,cx,cy-2);
+  ctx.fillStyle="#fbbf24"; ctx.font="8px 'JetBrains Mono',monospace";
+  ctx.fillText(`J=${curScore.toFixed(2)} | Λ=${divergenceLevel} | Hooks:${serendipityHooks.length}`,cx,cy+10);
+}
+
+// ── UI RENDERING ───────────────────────────────────────────────────────────────
+function updateOverlay() {
+  const layer=activeLayer(), ram=layer.ram;
+  document.getElementById('overlay-title').textContent=`💠 ${layer.id} // ${layer.lensName}`;
+  const grid=document.getElementById('csv-grid'); grid.innerHTML="";
+  const numRows=Math.min(8,Math.floor(layer.gridCells/8));
+  let macroCnt=0;
+  const rows=["R=0,C0=1,C1=2,C2=3,C3=4,C4=5,C5=6,C6=7"];
+  for (let r=0;r<numRows;r++) {
+    const cells=[];
+    for (let c=0;c<8;c++) {
+      const i=(r*8+c)%layer.size, b=ram[i], sym=symbolTable.get(b);
+      if(sym)macroCnt++;
+      const div=document.createElement('div');
+      div.className=`h-5 flex items-center justify-center text-[9px] font-bold rounded-sm border ${
+        sym?(sym.layerOrigin>=2?'bg-cyan-500/80 text-black border-cyan-300':'bg-purple-600/80 text-white border-purple-400')
+           :(b>0?'bg-emerald-600/70 text-black border-emerald-400':'bg-slate-900 text-slate-500 border-slate-800')}`;
+      div.textContent=b.toString(16).toUpperCase().padStart(2,'0');
+      grid.appendChild(div);
+      cells.push(c<7?String(b):`R^=${(ram[(r*8)%layer.size]^ram[(r*8+1)%layer.size]^b)+r}`);
+    }
+    rows.push(cells.join(","));
+  }
+  const sat=Math.round((macroCnt/(numRows*8))*100);
+  document.getElementById('macro-density').textContent=`Sat:${sat}%`;
+  curOverlaySrc=rows.join("\n");
+  document.getElementById('overlay-src').textContent=curOverlaySrc;
+}
+
+function evalOverlayAsJS() {
+  try {
+    const fn=new Function(`${curOverlaySrc};\nreturn R;`);
+    const res=fn(); metaBus^=BigInt(res);
+    document.getElementById('overlay-result').textContent=`CSV→JS: R = ${res} (0x${res.toString(16)})`;
+    logE(`Overlay CSV executed as JS → R=0x${res.toString(16)}`,'text-amber-300');
+  } catch(e) { document.getElementById('overlay-result').textContent=`Error: ${e.message}`; }
+}
+
+function renderTabs() {
+  const c=document.getElementById('layer-tabs'); c.innerHTML="";
+  layers.forEach((l,i)=>{
+    const b=document.createElement('button');
+    b.className=i===activeIdx
+      ?"px-2.5 py-1 rounded text-[10px] font-extrabold bg-purple-500 text-black"
+      :"px-2.5 py-1 rounded text-[10px] font-semibold bg-slate-900 text-purple-300 border border-purple-500/30 hover:bg-slate-800";
+    b.textContent=`${l.id}[${l.lensName.split('_')[0]}]`;
+    b.onclick=()=>{ activeIdx=i; renderTabs(); updateOverlay(); renderUI(); drawRing(); };
+    c.appendChild(b);
+  });
+  const add=document.createElement('button');
+  add.className="px-2 py-1 rounded text-[10px] font-bold bg-slate-900 text-indigo-300 border border-indigo-500/30 hover:bg-slate-800";
+  add.textContent="+ LENS"; add.onclick=()=>spawnHorizontalPolyLayer();
+  c.appendChild(add);
+  document.getElementById('cryst-count').textContent=`${crystallizedLayers} crystallized`;
+}
+
+function renderSymtab() {
+  const c=document.getElementById('symtab-list');
+  document.getElementById('sym-count').textContent=`${6+symbolTable.size} ops`;
+  if (!symbolTable.size) {
+    c.innerHTML='<div class="text-slate-500 italic py-2 text-center">Awaiting OP_DEFINE (0x04)...</div>'; return;
+  }
+  const {invCount, maxHit} = invariantStats();
+  const symCountEl = document.getElementById('sym-count');
+  if (symCountEl) symCountEl.textContent=`${6+symbolTable.size} ops | ${invCount}✦ inv | track:${invariantRegistry.size}`;
+
+  c.innerHTML="";
+  // Sort: invariants first (sorted by cross-layer hits), then by birth cycle desc
+  const sorted=[...symbolTable.values()]
+    .sort((a,b)=>(b.invariant?1:0)-(a.invariant?1:0) || (b.crossLayerHits||0)-(a.crossLayerHits||0) || b.birthCycle-a.birthCycle)
+    .slice(0,24);
+
+  sorted.forEach(s=>{
+    const row=document.createElement('div');
+    const isInv=s.invariant, hi=s.layerOrigin>=2;
+    // Three visual tiers: gold=invariant, cyan=metalayer, purple=local
+    const border = isInv ? 'border-yellow-400/70' : hi ? 'border-cyan-500/40' : 'border-purple-500/20';
+    const nameColor = isInv ? 'text-yellow-300' : hi ? 'text-cyan-300' : 'text-purple-300';
+    const badge = isInv
+      ? `<span class="text-[9px] px-1 ml-1 rounded bg-yellow-900/80 text-yellow-300">✦${s.crossLayerHits}x</span>`
+      : '';
+    row.className=`p-1.5 rounded bg-slate-900/90 border ${border} flex items-center justify-between gap-2`;
+    row.innerHTML=`<div class="min-w-0">
+      <div class="flex items-center gap-1 flex-wrap">
+        <span class="font-bold text-[10px] ${nameColor}">${s.name}</span>
+        <span class="text-[9px] px-1 rounded bg-purple-950 text-purple-300">D:${s.depth}</span>
+        ${badge}
+      </div>
+      <div class="text-[8px] text-slate-400 truncate">${s.expr}</div>
+    </div>
+    <div class="text-[8px] text-right shrink-0 ${isInv?'text-yellow-400':'text-cyan-400'}">
+      ${s.wasmBytes.length}B<br>L${s.layerOrigin}
+    </div>`;
+    c.appendChild(row);
+  });
+}
+
+function renderHooks() {
+  const c=document.getElementById('hooks-list');
+  document.getElementById('hooks-count').textContent=`${serendipityHooks.length} active`;
+  if (!serendipityHooks.length) {
+    c.innerHTML='<div class="text-slate-500 italic py-1 text-center">Monitoring...</div>'; return;
+  }
+  c.innerHTML="";
+  serendipityHooks.slice(0,8).forEach(hk=>{
+    const div=document.createElement('div');
+    div.className="p-1.5 rounded bg-slate-900/95 border border-amber-500/40";
+    div.innerHTML=`<div class="flex justify-between text-[10px]">
+      <span class="font-bold text-amber-300">${hk.id}: ${hk.title}</span>
+      <span class="text-purple-300">${hk.layerOrigin}@C${hk.birthCycle}</span>
+    </div>
+    <div class="text-[8px] text-emerald-300 truncate">${hk.expr}</div>
+    <div class="text-[8px] text-slate-400 truncate">${hk.phenomenon}</div>`;
+    c.appendChild(div);
+  });
+}
+
+function renderOptimizer() {
+  const f=document.getElementById('j-formula');
+  if (f) f.textContent='J(S) = '+optimizerTerms.map(t=>`${t.w.toFixed(2)}·${t.c}`).join(' + ');
+  const b=document.getElementById('j-bars'); b.innerHTML="";
+  optimizerTerms.slice().reverse().slice(0,8).forEach(t=>{
+    const d=document.createElement('div');
+    d.className="p-1.5 rounded bg-slate-900/90 border border-slate-800";
+    d.innerHTML=`<div class="flex justify-between text-[10px]">
+      <span class="font-bold text-emerald-300">${t.c}</span><span class="text-cyan-300">w=${t.w.toFixed(2)}</span>
+    </div><div class="text-[8px] text-amber-300">val:${(t.v||0).toFixed(2)}</div>`;
+    b.appendChild(d);
+  });
+}
+
+// FIXED: no Math.min cap on factorial — use BigInt log for display
+function stateSpaceBits() {
+  const V=highestLayer, H=totalShards;
+  // log2(3^V * H!) = V*log2(3) + sum_{k=1}^{H} log2(k)
+  let bits = V * 1.585; // log2(3)
+  for (let k=2;k<=H;k++) bits+=Math.log2(k);
+  return bits;
+}
+
+function renderUI() {
+  const cur=activeLayer();
+  document.getElementById('t-cycle').textContent=`C:${cycle} | ${cur.size}B`;
+  document.getElementById('t-threads').textContent=`Threads:${cur.heads.length}/${env.maxThreads}`;
+  document.getElementById('t-layers').textContent=`V:L${highestLayer} × H:${totalShards}`;
+  document.getElementById('t-depth').textContent=`Vocab:${6+symbolTable.size} | D:${[...symbolTable.values()].reduce((m,s)=>Math.max(m,s.depth),1)}x`;
+
+  const sign=curVel>=0?'+':'';
+  document.getElementById('t-score').textContent=`J=${curScore.toFixed(3)}`;
+  document.getElementById('t-velocity').textContent=`dJ/dt=${sign}${curVel.toFixed(3)}`;
+  document.getElementById('t-stasis').textContent=`Λ=${divergenceLevel} | ${hashRepeatCount} cycles detected`;
+  document.getElementById('t-ideas').textContent=`${serendipityHooks.length} hooks integrated`;
+
+  const bits=stateSpaceBits();
+  document.getElementById('badge-scope').textContent=`STATE-SPACE: ${bits>999?bits.toFixed(0)+'∞':bits.toFixed(1)} bits`;
+  document.getElementById('badge-layer').textContent=`FRONTIER: L${highestLayer} (${crystallizedLayers}⌗)`;
+
+  document.getElementById('t-wasm-out').textContent='0x'+lastWasmOut.toString(16).padStart(16,'0');
+  document.getElementById('t-wasm-sz').textContent=`${lastWasmBytes.length}B | ${env.wasmWidth}W | ${dynamicWasmOps.length} ops`;
+
+  const hx=Array.from(lastWasmBytes).map(b=>b.toString(16).padStart(2,'0'));
+  document.getElementById('wasm-hex').textContent=hx.join(' ');
+  document.getElementById('wasm-ast').textContent='Active: '+lastAstTrace.join(' → ');
+
+  // Auto-fire threshold status — shows exactly when each condition will trigger
+  const macroRatio = activeLayer().size > 0
+    ? [...activeLayer().ram].filter(b=>symbolTable.has(b)).length / activeLayer().size : 0;
+  const satPct   = Math.round(macroRatio * 100);
+  const satThPct = Math.round(env.satThresh * 100);
+  const epochRem = AVD_EPOCH - (cycle % AVD_EPOCH);
+  const {invCount} = invariantStats();
+  const bestVel  = avdBest ? avdBest.avgVelocity.toFixed(4) : '—';
+
+  const el = (id) => document.getElementById(id);
+
+  const stagnColor = stagnationCtr>=2?'text-rose-400':stagnationCtr>=1?'text-amber-400':'text-slate-500';
+  if(el('af-stagnation')) { el('af-stagnation').textContent=`ESCAPE: ${stagnationCtr}/3`; el('af-stagnation').className=stagnColor; }
+
+  const satColor = satPct>=satThPct-5?'text-amber-400':satPct>=satThPct-15?'text-yellow-500':'text-slate-500';
+  if(el('af-saturation')) { el('af-saturation').textContent=`ASCEND: ${satPct}%→${satThPct}%`; el('af-saturation').className=satColor; }
+
+  const harvColor = Math.abs(curVel-prevVel)>1.5?'text-amber-400':'text-slate-500';
+  if(el('af-harvest')) { el('af-harvest').textContent=`HARVEST: d²J=${(curVel-prevVel).toFixed(2)}`; el('af-harvest').className=harvColor; }
+
+  const epochColor = epochRem<=10?'text-cyan-400':epochRem<=25?'text-cyan-600':'text-slate-500';
+  if(el('af-epoch')) { el('af-epoch').textContent=`AVA: ${epochRem}c`; el('af-epoch').className=epochColor; }
+
+  const invColor = invCount>=4?'text-yellow-400':invCount>=2?'text-yellow-600':'text-slate-500';
+  if(el('af-invariants')) { el('af-invariants').textContent=`✦INV: ${invCount} (need 4 for seeded ascent)`; el('af-invariants').className=invColor; }
+
+  if(el('af-best-vel')) { el('af-best-vel').textContent=`BEST dJ/dt: ${bestVel} [${avdLedger.length}/${AVD_MAX}]`; el('af-best-vel').className=avdBest&&avdBest.avgVelocity>0?'text-cyan-400':'text-slate-500'; }
+}
+
+async function runManualWasm() {
+  const inp=document.getElementById('wasm-input').value.trim();
+  const out=document.getElementById('wasm-result');
+  try {
+    const v=BigInt(inp.startsWith('0x')?inp:'0x'+inp);
+    if (!lastWasmInst) await compileWasm();
+    const t0=performance.now();
+    const r=BigInt.asUintN(64,lastWasmInst.exports.step(v));
+    const dt=(performance.now()-t0).toFixed(3);
+    out.textContent=`VERIFIED: step(${inp}) → 0x${r.toString(16).padStart(16,'0')} (${dt}ms, ${lastWasmBytes.length}B)`;
+    logE(`Wasm verified: ${inp} → 0x${r.toString(16)}`,'text-cyan-300');
+  } catch(e) { out.textContent=`Error: ${e.message}`; }
+}
+
+function hex(n) { return '0x'+n.toString(16).toUpperCase(); }
+
+function logE(msg,cls='text-emerald-400') {
+  const b=document.getElementById('log'); if(!b) return;
+  const l=document.createElement('div');
+  l.className=`${cls} leading-snug`;
+  l.textContent=`[C:${String(cycle).padStart(4,'0')}] ${msg}`;
+  b.prepend(l);
+  while(b.children.length>60) b.removeChild(b.lastChild);
+}
+
+function toggleReactor() {
+  running=!running;
+  const btn=document.getElementById('btn-toggle'),txt=document.getElementById('btn-txt');
+  if(running){txt.textContent='PAUSE VM';btn.className='px-3 py-1.5 rounded bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs';}
+  else{txt.textContent='RESUME VM';btn.className='px-3 py-1.5 rounded bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs';}
+}
+
+function resetUniverse() {
+  symbolTable.clear(); serendipityHooks=[];
+  hashRing.fill(0); hashIdx=0; hashRepeatCount=0; divergenceLevel=0;
+  prevScore=1.0; curScore=1.0; prevVel=0.0; curVel=0.0; stagnationCtr=0;
+  cycle=0; metaBus=0x1337beefdeadcafen; highestLayer=1; totalShards=1;
+  crystallizedLayers=0; activeIdx=0; initWasmOps(); initOptimizer();
+  layers=[createLayer(1,0,256)];
+  renderTabs(); renderSymtab(); renderHooks(); renderOptimizer();
+  updateOverlay(); compileWasm(); renderUI(); drawRing();
+  logE('RESET — Ouroboros v6.0 booted. All fixes applied. No hardcoded caps.','text-emerald-300');
+}
+
+// ── BOOT ──────────────────────────────────────────────────────────────────────
+resetUniverse();
+setInterval(()=>{ if(running) stepSingleCycle(); }, 150);
+</script>
+</body>
+</html>

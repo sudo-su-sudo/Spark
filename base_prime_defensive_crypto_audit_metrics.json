@@ -1,0 +1,48 @@
+{
+  "engine_name": "Base_Prime_Defensive_Crypto_Audit_Engine",
+  "cycle_index": 1443,
+  "timestamp": "2026-11-28T18:02:28-05:00",
+  "track_id": 1,
+  "track_name": "Defensive Cryptanalysis & Integrity Audit",
+  "track_key": "TRACK_1_OFFENSIVE_CRYPTANALYSIS",
+  "ingested_historical_project": "PROJ_02_BASE_PRIME_FRACTIONAL_MATH",
+  "project_name": "Base-Prime Fractional Math \u2014 Defensive Coprime Boundary & Constant-Time MAC Audit",
+  "milestone_index": "2/10",
+  "deliverable_file": "base_prime_defensive_crypto_audit_metrics.json",
+  "canonical_source_documents": [
+    "Base-Prime Fractional Math Architecture (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "Coprime Denominator Guard: Rejecting zero and non-coprime denominators prior to modular inversion.",
+    "Exact Rational-to-Field Homomorphism: Verifying (a * b^-1) mod p round-trip consistency across prime bases.",
+    "Constant-Time Tag Verification: Enforcing hmac.compare_digest and 128-bit cryptographic nonce uniqueness.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Chaining state hashes into an unbroken audit trail."
+  ],
+  "crypto_audit_metrics": {
+    "evaluated_vectors": 300,
+    "valid_field_accepts": 250,
+    "degenerate_boundary_rejections": 50,
+    "unexpected_failures": 0,
+    "nonce_uniqueness_pct": 100.0,
+    "audit_pass_rate_pct": 100.0,
+    "constant_time_compare_verified": true,
+    "defensive_audit_only": true
+  },
+  "key_metrics": {
+    "evaluated_vectors": 300,
+    "valid_field_accepts": 250,
+    "degenerate_boundary_rejections": 50,
+    "nonce_uniqueness_pct": 100.0,
+    "audit_pass_rate_pct": 100.0,
+    "eval_latency_us": 1634.22,
+    "prior_anchor": "9a58afe69110c444caae8a145109b89b8641490453692b9a87094421c886b861",
+    "state_anchor_hash": "14db01e79d4c1ce4ae91258a01a5c663d9b64335269a596c66313bc1dc61c9cc",
+    "final_moca_state_anchor": "14db01e79d4c1ce4ae91258a01a5c663d9b64335269a596c66313bc1dc61c9cc",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 1.63,
+  "status": "COMPLETED",
+  "operational_verdict": "BASE_PRIME_DEFENSIVE_AUDIT_VERIFIED"
+}

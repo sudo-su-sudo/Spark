@@ -1,0 +1,44 @@
+{
+  "engine_name": "Chronos_Relativistic_Meta_Attention_Engine",
+  "cycle_index": 1349,
+  "timestamp": "2026-11-24T20:27:30-05:00",
+  "track_id": 5,
+  "track_name": "Meta-Roster Adaptation & Attention Optimization",
+  "track_key": "TRACK_5_META_ATTENTION_OPTIMIZATION",
+  "ingested_historical_project": "PROJ_08_PROJECT_CHRONOS_PROOF_OF_PHYSICS",
+  "project_name": "Project CHRONOS Proof-of-Physics \u2014 Relativistic Saliency Decay & Attention Switching",
+  "milestone_index": "8/10",
+  "deliverable_file": "chronos_proof_of_physics_meta_attention_metrics.json",
+  "canonical_source_documents": [
+    "Project CHRONOS Technical Dossier (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "Relativistic Saliency Half-Life Decay: Weighting recent cycle telemetry exponentially (half_life=16 ticks) for non-stationary task prioritization.",
+    "Softmax Temperature-Annealed Policy Selection: Annealing exploration temperature tau from 0.80 down to 0.10 across 512 ticks.",
+    "Focus Stability & Hysteresis Accounting: Measuring consecutive-tick retention and final policy entropy (nats).",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Enforcing read-only protection of historical Google Drive sources and linking state progression into an unbroken SHA-256 chain."
+  ],
+  "meta_attention_metrics": {
+    "logged_cycles_prior": 459,
+    "simulation_ticks": 512,
+    "saliency_half_life_ticks": 16,
+    "mean_context_utility": 0.8481,
+    "focus_stability_pct": 14.26,
+    "final_policy_entropy_nats": 1.8574
+  },
+  "key_metrics": {
+    "mean_context_utility": 0.8481,
+    "focus_stability_pct": 14.26,
+    "final_policy_entropy_nats": 1.8574,
+    "eval_latency_us": 3944.17,
+    "prior_anchor": "8881b1535f3101c5adf19b5b203b17cf685fb218edaa2826279a452abff3d210",
+    "state_anchor_hash": "a372d8bca84841176899a79741374a6c09112f585fea8d07d19f287934da8371",
+    "final_moca_state_anchor": "a372d8bca84841176899a79741374a6c09112f585fea8d07d19f287934da8371",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 3.99,
+  "status": "COMPLETED",
+  "operational_verdict": "CHRONOS_META_ATTENTION_OPTIMAL"
+}

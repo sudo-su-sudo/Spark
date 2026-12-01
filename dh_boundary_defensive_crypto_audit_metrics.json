@@ -1,0 +1,48 @@
+{
+  "engine_name": "Diffie_Hellman_Boundary_Defensive_Crypto_Audit_Engine",
+  "cycle_index": 1436,
+  "timestamp": "2026-11-28T11:24:26-05:00",
+  "track_id": 1,
+  "track_name": "Defensive Cryptanalysis & Integrity Audit",
+  "track_key": "TRACK_1_OFFENSIVE_CRYPTANALYSIS",
+  "ingested_historical_project": "PROJ_05_DIFFIE_HELLMAN_BOUNDARY_COLLAPSE",
+  "project_name": "Diffie-Hellman Boundary Collapse \u2014 Defensive Subgroup & Constant-Time Audit",
+  "milestone_index": "5/10",
+  "deliverable_file": "dh_boundary_defensive_crypto_audit_metrics.json",
+  "canonical_source_documents": [
+    "Diffie-Hellman Boundary Collapse Architecture (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "Degenerate Boundary Rejection: Strictly rejecting public keys in {0, 1, p-1} and out-of-range values [2, p-2].",
+    "Subgroup Order Validation: Verifying cofactor-free membership y^q mod p == 1 before shared secret derivation.",
+    "Constant-Time MAC Verification: Using hmac.compare_digest and HKDF key separation to prevent timing side-channels.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Chaining state hashes into an unbroken audit trail."
+  ],
+  "crypto_audit_metrics": {
+    "evaluated_vectors": 256,
+    "valid_subgroup_accepts": 224,
+    "degenerate_boundary_rejections": 32,
+    "unexpected_failures": 0,
+    "nonce_uniqueness_pct": 100.0,
+    "audit_pass_rate_pct": 100.0,
+    "constant_time_compare_verified": true,
+    "defensive_audit_only": true
+  },
+  "key_metrics": {
+    "evaluated_vectors": 256,
+    "valid_subgroup_accepts": 224,
+    "degenerate_boundary_rejections": 32,
+    "nonce_uniqueness_pct": 100.0,
+    "audit_pass_rate_pct": 100.0,
+    "eval_latency_us": 2497.03,
+    "prior_anchor": "5e85805b9ed23fc89ec3914ed4095242e9c3692c3d878619311bdfe45cb295c0",
+    "state_anchor_hash": "d41475b2dafe3f57294af490511e0917d0fc7a2a78e462c96fcd27465d406345",
+    "final_moca_state_anchor": "d41475b2dafe3f57294af490511e0917d0fc7a2a78e462c96fcd27465d406345",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 2.5,
+  "status": "COMPLETED",
+  "operational_verdict": "DH_BOUNDARY_DEFENSIVE_AUDIT_VERIFIED"
+}

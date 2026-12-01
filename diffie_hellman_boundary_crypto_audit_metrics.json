@@ -1,0 +1,44 @@
+{
+  "engine_name": "Diffie_Hellman_Subgroup_Safety_Audit_Engine",
+  "cycle_index": 1366,
+  "timestamp": "2026-11-25T13:46:49-05:00",
+  "track_id": 1,
+  "track_name": "Offensive Cryptanalysis & Exploit Mechanics",
+  "track_key": "TRACK_1_OFFENSIVE_CRYPTANALYSIS",
+  "ingested_historical_project": "PROJ_05_DIFFIE_HELLMAN_BOUNDARY_COLLAPSE",
+  "project_name": "Diffie-Hellman Boundary Collapse \u2014 Defensive Safe-Prime Subgroup & Order Audit",
+  "milestone_index": "5/10",
+  "deliverable_file": "diffie_hellman_boundary_crypto_audit_metrics.json",
+  "canonical_source_documents": [
+    "Diffie-Hellman Boundary Collapse Architectural Notes (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "Safe-Prime Subgroup Order Verification: Validating y^q == 1 (mod p) for prime-order q=(p-1)/2.",
+    "Degenerate Boundary Rejection: Rejecting y in {0, 1, p-1} and order-2 elements before shared-secret derivation.",
+    "Montgomery-Ladder Key-Exchange Symmetry Check: Verifying g^(ab) == g^(ba) (mod p) across 256 ephemeral handshakes.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Enforcing read-only protection of historical Google Drive sources and linking state progression into an unbroken SHA-256 chain."
+  ],
+  "crypto_audit_metrics": {
+    "safe_prime_bits": 62,
+    "handshakes_audited": 256,
+    "valid_symmetric_handshakes": 256,
+    "handshake_symmetry_pct": 100.0,
+    "degenerate_inputs_tested": 16,
+    "degenerate_rejection_pct": 100.0
+  },
+  "key_metrics": {
+    "safe_prime_bits": 62,
+    "handshake_symmetry_pct": 100.0,
+    "degenerate_rejection_pct": 100.0,
+    "eval_latency_us": 19403.25,
+    "prior_anchor": "fff9b3c9fd6c229c574e1211fc0a28b324cd21d74e49c941e7faccd088ccd5ad",
+    "state_anchor_hash": "efa145face807844b1f83996846ca23c1595522adff383e4d1e251f1dddbc185",
+    "final_moca_state_anchor": "efa145face807844b1f83996846ca23c1595522adff383e4d1e251f1dddbc185",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 19.47,
+  "status": "COMPLETED",
+  "operational_verdict": "DH_SAFE_PRIME_SUBGROUP_VERIFIED"
+}

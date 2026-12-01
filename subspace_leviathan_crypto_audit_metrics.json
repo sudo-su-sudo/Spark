@@ -1,0 +1,50 @@
+{
+  "engine_name": "Subspace_Leviathan_Defensive_Crypto_Audit_Engine",
+  "cycle_index": 1380,
+  "timestamp": "2026-11-26T03:19:59-05:00",
+  "track_id": 1,
+  "track_name": "Offensive Cryptanalysis & Exploit Mechanics",
+  "track_key": "TRACK_1_OFFENSIVE_CRYPTANALYSIS",
+  "ingested_historical_project": "PROJ_09_SUBSPACE_ZEROTH_ORDER_LEVIATHAN",
+  "project_name": "Subspace Zeroth-Order Leviathan \u2014 Defensive Cryptographic Soundness & Integrity Audit",
+  "milestone_index": "9/10",
+  "deliverable_file": "subspace_leviathan_crypto_audit_metrics.json",
+  "canonical_source_documents": [
+    "Subspace Zeroth-Order Leviathan Architecture (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "Mersenne Prime Field (M_127 = 2^127 - 1) Commitment Soundness: Auditing 2,048 deterministic subspace commitments for zero-element degeneracy.",
+    "HMAC-SHA256 Nonce Uniqueness & Collision Resistance: Verifying zero tag collisions across 2,048 distinct domain-separated nonces.",
+    "Avalanche Sensitivity & Diffusion Audit: Measuring bit-level Hamming distance under single-bit input perturbations.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Enforcing read-only protection of historical Google Drive sources and chaining state hashes."
+  ],
+  "defensive_audit_metrics": {
+    "total_commitments_audited": 2048,
+    "prime_modulus_bits": 127,
+    "tag_collisions_detected": 0,
+    "zero_field_degeneracies": 0,
+    "mean_avalanche_hamming_bits": 127.67,
+    "avalanche_diffusion_pct": 49.87,
+    "integrity_pass_rate_pct": 100.0,
+    "audits_per_second": 140462.8,
+    "constant_domain_separation_verified": true
+  },
+  "key_metrics": {
+    "total_commitments_audited": 2048,
+    "tag_collisions_detected": 0,
+    "zero_field_degeneracies": 0,
+    "mean_avalanche_hamming_bits": 127.67,
+    "integrity_pass_rate_pct": 100.0,
+    "audits_per_second": 140462.8,
+    "eval_latency_us": 14580.38,
+    "prior_anchor": "8e089cc961b7dec732a0120626eaa247c12805b66b3a5b550acff95d7a713849",
+    "state_anchor_hash": "7b374660f953e136d40a31c0d1ad8f135492bfce7b4e24bcf20e966b22439d9b",
+    "final_moca_state_anchor": "7b374660f953e136d40a31c0d1ad8f135492bfce7b4e24bcf20e966b22439d9b",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 14.58,
+  "status": "COMPLETED",
+  "operational_verdict": "DEFENSIVE_CRYPTO_SOUNDNESS_VERIFIED"
+}

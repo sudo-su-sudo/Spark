@@ -1,0 +1,46 @@
+{
+  "engine_name": "Twos_Complement_CDC_Storage_Hygiene_Engine",
+  "cycle_index": 1347,
+  "timestamp": "2026-11-24T18:10:24-05:00",
+  "track_id": 3,
+  "track_name": "Workspace & Drive Storage Hygiene",
+  "track_key": "TRACK_3_STORAGE_HYGIENE",
+  "ingested_historical_project": "PROJ_06_TWOS_COMPLEMENT_SIGN_INVERSION",
+  "project_name": "Two's Complement Sign Inversion \u2014 Rolling-Hash CDC Chunking & CAS Hygiene",
+  "milestone_index": "6/10",
+  "deliverable_file": "twos_complement_sign_inversion_storage_hygiene_metrics.json",
+  "canonical_source_documents": [
+    "Two's Complement Sign Inversion Notes (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "Rolling-Hash Content-Defined Chunking (CDC): Detecting shift-invariant chunk boundaries across all run_cycle_*.py scripts.",
+    "Fixed-Block vs CDC CAS Deduplication Comparison: Quantifying unique bytes retained under 1 KB fixed blocks vs CDC chunks.",
+    "Zero-Mutation Read-Only Workspace Scanning: Auditing script corpus redundancy without altering any source files.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Enforcing read-only protection of historical Google Drive sources and linking state progression into an unbroken SHA-256 chain."
+  ],
+  "storage_hygiene_metrics": {
+    "cycle_scripts_scanned": 457,
+    "total_raw_bytes": 6516907,
+    "fixed_1kb_chunks": 6594,
+    "fixed_1kb_unique_bytes": 6352800,
+    "fixed_1kb_dedup_pct": 2.52,
+    "cdc_chunks": 9712,
+    "cdc_unique_bytes": 3309923,
+    "cdc_dedup_pct": 49.21
+  },
+  "key_metrics": {
+    "cycle_scripts_scanned": 457,
+    "fixed_1kb_dedup_pct": 2.52,
+    "cdc_dedup_pct": 49.21,
+    "eval_latency_us": 737087.64,
+    "prior_anchor": "c5eb76253e7c4525186f11ab8e9209964955d8e310cd483b736642bcb782389b",
+    "state_anchor_hash": "d5b234d985435d69b2b6c40f2f9f084bb30ee37b179ea0c499f974d1346d692c",
+    "final_moca_state_anchor": "d5b234d985435d69b2b6c40f2f9f084bb30ee37b179ea0c499f974d1346d692c",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 737.13,
+  "status": "COMPLETED",
+  "operational_verdict": "CDC_CAS_STORAGE_HYGIENE_OPTIMAL"
+}

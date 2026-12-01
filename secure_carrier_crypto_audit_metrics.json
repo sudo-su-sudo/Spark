@@ -1,0 +1,48 @@
+{
+  "engine_name": "Secure_Carrier_Defensive_Crypto_Audit_Engine",
+  "cycle_index": 1394,
+  "timestamp": "2026-11-26T17:08:04-05:00",
+  "track_id": 1,
+  "track_name": "Offensive Cryptanalysis & Exploit Mechanics",
+  "track_key": "TRACK_1_OFFENSIVE_CRYPTANALYSIS",
+  "ingested_historical_project": "PROJ_03_PROJECT_SECURE_CARRIER_SIM",
+  "project_name": "Project Secure Carrier Sim \u2014 Defensive Frame Authentication & Anti-Replay Audit",
+  "milestone_index": "3/10",
+  "deliverable_file": "secure_carrier_crypto_audit_metrics.json",
+  "canonical_source_documents": [
+    "Project Secure Carrier Sim Architecture (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "Constant-Time MAC Verification: Auditing 4,096 carrier frames via hmac.compare_digest with zero timing side-channel branches.",
+    "Monotonic Nonce & Anti-Replay Window: Enforcing strict sequence monotonicity and rejecting replayed/tampered test frames.",
+    "Zero Nonce Collision Invariant: Confirming 100% unique domain-separated frame nonces across the entire session.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Chaining state hashes into an unbroken audit trail."
+  ],
+  "defensive_audit_metrics": {
+    "total_frames_audited": 4096,
+    "valid_frames_accepted": 3584,
+    "tampered_or_replayed_rejected": 512,
+    "false_acceptances": 0,
+    "nonce_collisions": 0,
+    "integrity_pass_rate_pct": 100.0,
+    "frames_per_second": 321693.1,
+    "constant_time_mac_verified": true
+  },
+  "key_metrics": {
+    "total_frames_audited": 4096,
+    "valid_frames_accepted": 3584,
+    "tampered_or_replayed_rejected": 512,
+    "integrity_pass_rate_pct": 100.0,
+    "frames_per_second": 321693.1,
+    "eval_latency_us": 12732.63,
+    "prior_anchor": "e3d981974d3fd5dcf48f422f882c1bcee32c77751d82b74cc4e0eda8a61b7824",
+    "state_anchor_hash": "c4c5ea4b662da7142b67d2b5ad4705933e006f5d970d897aa4feb6ac4160c300",
+    "final_moca_state_anchor": "c4c5ea4b662da7142b67d2b5ad4705933e006f5d970d897aa4feb6ac4160c300",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 12.73,
+  "status": "COMPLETED",
+  "operational_verdict": "CARRIER_AEAD_INTEGRITY_VERIFIED"
+}

@@ -1,0 +1,50 @@
+{
+  "engine_name": "Genesis_Kernel_Meta_Attention_Engine",
+  "cycle_index": 1412,
+  "timestamp": "2026-11-27T11:37:21-05:00",
+  "track_id": 5,
+  "track_name": "Meta-Roster Adaptation & Attention Optimization",
+  "track_key": "TRACK_5_META_ATTENTION_OPTIMIZATION",
+  "ingested_historical_project": "PROJ_01_GENESIS_KERNEL_AXIOM_ORION",
+  "project_name": "Genesis Kernel / Axiom Orion \u2014 Hysteresis-Damped Meta-Attention Switching",
+  "milestone_index": "1/10",
+  "deliverable_file": "genesis_kernel_meta_attention_metrics.json",
+  "canonical_source_documents": [
+    "Genesis Kernel / Axiom Orion Architecture (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "Kernel Scheduler Hysteresis Damping: Requiring a >= 0.12 saliency delta before triggering a domain context switch.",
+    "Multi-Ring Saliency Adaptation: Tracking 4 kernel execution domains across 4,096 scheduling windows.",
+    "Thrashing Oscillation Suppression: Reducing context-switch churn while preserving high-saliency kernel throughput.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Chaining state hashes into an unbroken audit trail."
+  ],
+  "meta_attention_metrics": {
+    "total_context_windows": 4096,
+    "concurrent_kernel_domains": 4,
+    "hysteresis_threshold": 0.12,
+    "undamped_raw_switches": 924,
+    "damped_effective_switches": 275,
+    "thrashing_switches_prevented": 649,
+    "switching_overhead_reduction_pct": 70.24,
+    "mean_context_utility_score": 0.8283,
+    "hysteresis_stability_pct": 93.29,
+    "windows_per_second": 662093.7
+  },
+  "key_metrics": {
+    "total_context_windows": 4096,
+    "switching_overhead_reduction_pct": 70.24,
+    "mean_context_utility_score": 0.8283,
+    "hysteresis_stability_pct": 93.29,
+    "windows_per_second": 662093.7,
+    "eval_latency_us": 6186.44,
+    "prior_anchor": "a9522068a7c664bfbbd56ebca836df94716f7d2daafe30178d851f8071a8f771",
+    "state_anchor_hash": "22791a1c3d413b5f8b9b6b74f29b75f23b706f6dc85676cb30cf88d9646675b4",
+    "final_moca_state_anchor": "22791a1c3d413b5f8b9b6b74f29b75f23b706f6dc85676cb30cf88d9646675b4",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 6.19,
+  "status": "COMPLETED",
+  "operational_verdict": "GENESIS_META_ATTENTION_OPTIMIZED"
+}

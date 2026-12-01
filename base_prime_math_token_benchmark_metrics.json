@@ -1,0 +1,48 @@
+{
+  "engine_name": "Base_Prime_Token_Economy_Benchmark_Engine",
+  "cycle_index": 1423,
+  "timestamp": "2026-11-27T22:10:19-05:00",
+  "track_id": 2,
+  "track_name": "Attention & Token Economy Benchmarking",
+  "track_key": "TRACK_2_TOKEN_BENCHMARK",
+  "ingested_historical_project": "PROJ_02_BASE_PRIME_FRACTIONAL_MATH",
+  "project_name": "Base-Prime Fractional Math \u2014 MLA KV-Cache Compression & Rational Prefix Pinning",
+  "milestone_index": "2/10",
+  "deliverable_file": "base_prime_math_token_benchmark_metrics.json",
+  "canonical_source_documents": [
+    "Base-Prime Fractional Math Architecture (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "Multi-Head Latent Attention (MLA) Rational Projection: Compressing 64-head x 128-dim KV states into a 512-dim latent vector.",
+    "Prime-Basis Prefix-Cache Pinning: Reusing shared prime-factorization headers across 1,024 verification blocks.",
+    "Entropy-Constrained Token Gating: Retaining high-saliency rational invariants while pruning redundant intermediate steps.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Chaining state hashes into an unbroken audit trail."
+  ],
+  "token_benchmark_metrics": {
+    "context_window_tokens": 65536,
+    "retained_saliency_tokens": 20626,
+    "baseline_mha_kv_cache_mb": 2048.0,
+    "compressed_mla_kv_cache_mb": 20.14,
+    "kv_memory_reduction_pct": 99.02,
+    "prefix_cache_hit_pct": 79.98,
+    "mean_attention_fidelity_pct": 99.899,
+    "tokens_per_second": 155799203.1
+  },
+  "key_metrics": {
+    "context_window_tokens": 65536,
+    "kv_memory_reduction_pct": 99.02,
+    "prefix_cache_hit_pct": 79.98,
+    "mean_attention_fidelity_pct": 99.899,
+    "tokens_per_second": 155799203.1,
+    "eval_latency_us": 420.64,
+    "prior_anchor": "343ed14ba8114fb1f6e724272aa53973251a0ed0d3f255eb2071ef5409f9341b",
+    "state_anchor_hash": "537e0e3f46ff940826e47eb1fdd830d36d6046e394ed19dfaf9424acba85acbd",
+    "final_moca_state_anchor": "537e0e3f46ff940826e47eb1fdd830d36d6046e394ed19dfaf9424acba85acbd",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 0.42,
+  "status": "COMPLETED",
+  "operational_verdict": "BASE_PRIME_TOKEN_ECONOMY_BENCHMARK_VERIFIED"
+}

@@ -1,0 +1,44 @@
+{
+  "engine_name": "Genesis_Orion_Lorenz_Lyapunov_Engine",
+  "cycle_index": 1372,
+  "timestamp": "2026-11-25T19:17:48-05:00",
+  "track_id": 7,
+  "track_name": "Unconstrained Exploratory Divergence (Cognitive Breather)",
+  "track_key": "TRACK_7_EXPLORATORY_DIVERGENCE",
+  "ingested_historical_project": "PROJ_01_GENESIS_KERNEL_AXIOM_ORION",
+  "project_name": "Genesis Kernel Axiom Orion \u2014 Lorenz Strange Attractor & Lyapunov Divergence",
+  "milestone_index": "1/10",
+  "deliverable_file": "genesis_kernel_orion_exploratory_divergence_metrics.json",
+  "canonical_source_documents": [
+    "Genesis Kernel Axiom Orion Architecture (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "RK4 Lorenz-63 Strange Attractor Integration: Integrating (sigma=10, rho=28, beta=8/3) over 2,000 steps.",
+    "Benettin Shadow-Trajectory Renormalization: Estimating maximal Lyapunov exponent lambda_1 from 1e-8 initial separation.",
+    "Kaplan-Yorke Chaotic Divergence Horizon: Computing Lyapunov predictability time T_L = 1 / lambda_1.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Enforcing read-only protection of historical Google Drive sources and linking state progression into an unbroken SHA-256 chain."
+  ],
+  "exploratory_divergence_metrics": {
+    "rk4_measurement_steps": 2000,
+    "step_size_dt": 0.01,
+    "maximal_lyapunov_lambda1": 0.7016,
+    "lyapunov_horizon_time": 1.4253,
+    "peak_z_amplitude": 42.925
+  },
+  "key_metrics": {
+    "rk4_measurement_steps": 2000,
+    "maximal_lyapunov_lambda1": 0.7016,
+    "lyapunov_horizon_time": 1.4253,
+    "peak_z_amplitude": 42.925,
+    "eval_latency_us": 14473.17,
+    "prior_anchor": "e439f08955eb4f0331173e97d91c17d3cc13bcf4ead9d3800c73814fffbfe2cf",
+    "state_anchor_hash": "925cd533d6f904fe1e1a25f2110b49bac3081bf03f19f5bc3518ca4388feb657",
+    "final_moca_state_anchor": "925cd533d6f904fe1e1a25f2110b49bac3081bf03f19f5bc3518ca4388feb657",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 14.51,
+  "status": "COMPLETED",
+  "operational_verdict": "LORENZ_LYAPUNOV_EXPLORATION_OPTIMAL"
+}

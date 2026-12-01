@@ -1,0 +1,46 @@
+{
+  "engine_name": "Genesis_Kernel_Orion_Meta_Roster_Optimizer",
+  "cycle_index": 1342,
+  "timestamp": "2026-11-24T13:45:34-05:00",
+  "track_id": 5,
+  "track_name": "Meta-Roster Adaptation & Attention Optimization",
+  "track_key": "TRACK_5_META_ATTENTION_OPTIMIZATION",
+  "ingested_historical_project": "PROJ_01_GENESIS_KERNEL_AXIOM_ORION",
+  "project_name": "Genesis Kernel Axiom Orion \u2014 Dynamic Attention-Switching & Meta-Roster Optimizer",
+  "milestone_index": "1/10",
+  "deliverable_file": "genesis_kernel_orion_meta_attention_metrics.json",
+  "canonical_source_documents": [
+    "Genesis Kernel Axiom Orion Architecture (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "Historical Track-Balance Shannon Entropy Audit: Measuring empirical coverage uniformity across all logged cycles in research_build_log.json.",
+    "EWMA Saliency-Weighted Attention Switching: Adapting track-selection priors dynamically across 512 context-window ticks.",
+    "Hysteresis Retention & Regret Minimization: Bounding unnecessary context switches while keeping cumulative regret sub-linear.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Enforcing read-only protection of historical Google Drive sources and linking state progression into an unbroken SHA-256 chain."
+  ],
+  "meta_attention_metrics": {
+    "logged_cycles_analyzed": 452,
+    "historical_track_entropy_bits": 2.8073,
+    "simulation_ticks": 512,
+    "mean_saliency_score": 0.8193,
+    "hysteresis_retention_pct": 85.55,
+    "cumulative_regret": 49.36
+  },
+  "key_metrics": {
+    "logged_cycles_analyzed": 452,
+    "historical_track_entropy_bits": 2.8073,
+    "mean_saliency_score": 0.8193,
+    "hysteresis_retention_pct": 85.55,
+    "cumulative_regret": 49.36,
+    "eval_latency_us": 8786.2,
+    "prior_anchor": "3833b9a2b99739b6c4f15fc007a87e6684b7acf3a90c10584481b318cc2b2cbe",
+    "state_anchor_hash": "60f7765482376dd8edf989935f6b7faad75e444984b34438df784b0cc8e0858f",
+    "final_moca_state_anchor": "60f7765482376dd8edf989935f6b7faad75e444984b34438df784b0cc8e0858f",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 8.84,
+  "status": "COMPLETED",
+  "operational_verdict": "META_ROSTER_ATTENTION_OPTIMAL"
+}

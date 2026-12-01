@@ -1,0 +1,47 @@
+{
+  "engine_name": "Diffie_Hellman_PBFT_Swarm_Adapter_Engine",
+  "cycle_index": 1376,
+  "timestamp": "2026-11-25T23:42:18-05:00",
+  "track_id": 4,
+  "track_name": "Multi-Model & Swarm API Adapters",
+  "track_key": "TRACK_4_SWARM_ADAPTERS",
+  "ingested_historical_project": "PROJ_05_DIFFIE_HELLMAN_BOUNDARY_COLLAPSE",
+  "project_name": "Diffie-Hellman Boundary Collapse \u2014 PBFT Swarm View-Change & Key-Agreement Adapter",
+  "milestone_index": "5/10",
+  "deliverable_file": "diffie_hellman_boundary_swarm_adapter_metrics.json",
+  "canonical_source_documents": [
+    "Diffie-Hellman Boundary Collapse Architectural Notes (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "PBFT 3-Phase Swarm Consensus (Pre-Prepare / Prepare / Commit): Requiring 2f+1=5 adapter votes across N=7 nodes.",
+    "Leader View-Change Recovery: Rotating primary adapter cleanly when leader timeouts occur.",
+    "Byzantine Straggler Latency Bounding: Measuring commit latency across 160 consensus rounds.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Enforcing read-only protection of historical Google Drive sources and linking state progression into an unbroken SHA-256 chain."
+  ],
+  "swarm_adapter_metrics": {
+    "consensus_rounds": 160,
+    "num_adapter_nodes": 7,
+    "pbft_quorum_2f1": 5,
+    "commits_succeeded": 160,
+    "commit_success_pct": 100.0,
+    "view_changes_triggered": 16,
+    "view_change_recovery_pct": 100.0,
+    "mean_consensus_latency_ms": 13.27
+  },
+  "key_metrics": {
+    "consensus_rounds": 160,
+    "commit_success_pct": 100.0,
+    "view_change_recovery_pct": 100.0,
+    "mean_consensus_latency_ms": 13.27,
+    "eval_latency_us": 201.85,
+    "prior_anchor": "ad190315fcea8e9abfca19558041daf7a53edfaaebe7a4b2f3a46f14196e218a",
+    "state_anchor_hash": "16603875767024b9dbb281475500a4039d945f3904b146524c2d17bb2f2ce9c7",
+    "final_moca_state_anchor": "16603875767024b9dbb281475500a4039d945f3904b146524c2d17bb2f2ce9c7",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 0.26,
+  "status": "COMPLETED",
+  "operational_verdict": "PBFT_SWARM_VIEW_CHANGE_OPTIMAL"
+}

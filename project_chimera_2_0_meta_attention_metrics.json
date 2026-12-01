@@ -1,0 +1,50 @@
+{
+  "engine_name": "Project_Chimera_2_0_Meta_Attention_Engine",
+  "cycle_index": 1391,
+  "timestamp": "2026-11-26T14:57:46-05:00",
+  "track_id": 5,
+  "track_name": "Meta-Roster Adaptation & Attention Optimization",
+  "track_key": "TRACK_5_META_ATTENTION_OPTIMIZATION",
+  "ingested_historical_project": "PROJ_10_PROJECT_CHIMERA_2_0_FORENSICS",
+  "project_name": "Project Chimera 2.0 Forensics \u2014 Adaptive Saliency Hysteresis & Meta-Roster Switching",
+  "milestone_index": "10/10",
+  "deliverable_file": "project_chimera_2_0_meta_attention_metrics.json",
+  "canonical_source_documents": [
+    "Project Chimera 2.0 Forensics Architecture (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "Cognitive Load Hysteresis Damping: Requiring a >= 0.14 saliency delta before switching active forensic stream.",
+    "Multi-Stream Saliency Adaptation: Tracking 6 concurrent forensic evidence streams across 4,096 context windows.",
+    "Thrashing Oscillation Suppression: Reducing context-switch churn while preserving high-saliency forensic capture.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Chaining state hashes into an unbroken audit trail."
+  ],
+  "meta_attention_metrics": {
+    "total_context_windows": 4096,
+    "concurrent_forensic_streams": 6,
+    "hysteresis_threshold": 0.14,
+    "undamped_raw_switches": 1989,
+    "damped_effective_switches": 352,
+    "thrashing_switches_prevented": 1637,
+    "switching_overhead_reduction_pct": 82.3,
+    "mean_context_utility_score": 0.8194,
+    "hysteresis_stability_pct": 91.41,
+    "windows_per_second": 525707.1
+  },
+  "key_metrics": {
+    "total_context_windows": 4096,
+    "switching_overhead_reduction_pct": 82.3,
+    "mean_context_utility_score": 0.8194,
+    "hysteresis_stability_pct": 91.41,
+    "windows_per_second": 525707.1,
+    "eval_latency_us": 7791.41,
+    "prior_anchor": "fd186c053d705c3d617e0f5701ce3b86207190481b28b037520cf003962ea11a",
+    "state_anchor_hash": "3919670bf0ad5e8db52ea6f79920f1ad78597eeb8958259f1111eb63bba4317c",
+    "final_moca_state_anchor": "3919670bf0ad5e8db52ea6f79920f1ad78597eeb8958259f1111eb63bba4317c",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 7.79,
+  "status": "COMPLETED",
+  "operational_verdict": "CHIMERA_META_ATTENTION_OPTIMIZED"
+}

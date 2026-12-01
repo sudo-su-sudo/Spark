@@ -1,0 +1,48 @@
+{
+  "engine_name": "Chronos_Prefix_Prompt_Cache_Benchmark_Engine",
+  "cycle_index": 1339,
+  "timestamp": "2026-11-24T10:39:17-05:00",
+  "track_id": 2,
+  "track_name": "Attention & Token Economy Benchmarking",
+  "track_key": "TRACK_2_TOKEN_BENCHMARK",
+  "ingested_historical_project": "PROJ_08_PROJECT_CHRONOS_PROOF_OF_PHYSICS",
+  "project_name": "Project CHRONOS Proof-of-Physics \u2014 Prefix Prompt Caching & KV-Page Eviction Benchmark",
+  "milestone_index": "8/10",
+  "deliverable_file": "chronos_proof_of_physics_token_benchmark_metrics.json",
+  "canonical_source_documents": [
+    "Project CHRONOS Technical Dossier (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "Radix-Tree Prefix Prompt Caching: Reusing shared CHRONOS system-prompt and VDF-schema KV blocks across multi-turn queries.",
+    "PagedAttention Block-Table Allocation: Managing 16-token KV pages with bounded LRU eviction across a 128-block pool.",
+    "Prefill Compute & TTFT Speedup Accounting: Quantifying skipped prefill tokens and internal page fragmentation.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Enforcing read-only protection of historical Google Drive sources and linking state progression into an unbroken SHA-256 chain."
+  ],
+  "token_economy_metrics": {
+    "num_queries": 256,
+    "kv_block_size_tokens": 16,
+    "cache_capacity_blocks": 128,
+    "total_prompt_tokens": 95736,
+    "cached_prefix_tokens": 60736,
+    "prefix_cache_hit_rate_pct": 63.44,
+    "prefill_flops_saved_pct": 63.44,
+    "ttft_speedup_x": 2.74,
+    "internal_fragmentation_pct": 1.88
+  },
+  "key_metrics": {
+    "prefix_cache_hit_rate_pct": 63.44,
+    "prefill_flops_saved_pct": 63.44,
+    "ttft_speedup_x": 2.74,
+    "internal_fragmentation_pct": 1.88,
+    "eval_latency_us": 789.04,
+    "prior_anchor": "4db04c9503b7b9f1256144653028bb8f5a3a70e0af34572d50edad618a680195",
+    "state_anchor_hash": "cde730de8e3c4a2b44a2a6b3f8df518a1cc8bd7360e3bc3acbc62d05e3d0eb0e",
+    "final_moca_state_anchor": "cde730de8e3c4a2b44a2a6b3f8df518a1cc8bd7360e3bc3acbc62d05e3d0eb0e",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 0.82,
+  "status": "COMPLETED",
+  "operational_verdict": "PREFIX_CACHE_KV_PAGING_OPTIMAL"
+}

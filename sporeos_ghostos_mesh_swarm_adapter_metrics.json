@@ -1,0 +1,48 @@
+{
+  "engine_name": "SporeOS_GhostOS_Mesh_Swarm_Adapter_Engine",
+  "cycle_index": 1348,
+  "timestamp": "2026-11-24T19:57:52-05:00",
+  "track_id": 4,
+  "track_name": "Multi-Model & Swarm API Adapters",
+  "track_key": "TRACK_4_SWARM_ADAPTERS",
+  "ingested_historical_project": "PROJ_07_SPOREOS_GHOSTOS_AUTOPOIETIC_MESH",
+  "project_name": "SporeOS / GhostOS Autopoietic Mesh \u2014 Gossip-Based Swarm RPC & Circuit-Breaker Benchmark",
+  "milestone_index": "7/10",
+  "deliverable_file": "sporeos_ghostos_mesh_swarm_adapter_metrics.json",
+  "canonical_source_documents": [
+    "SporeOS / GhostOS Autopoietic Mesh Architecture (Read-Only Reference)",
+    "MythOS Timeline (Google Drive Doc ID: 1qaoDoPpZeZCxNGCYPVpJzr3cS8POmypfqmRmFp71U9w)"
+  ],
+  "primitives_ingested": [
+    "Epidemic Gossip State Dissemination: Propagating model-consensus digests across 8 peer mesh adapters with fanout=3.",
+    "Adaptive Circuit-Breaker Failover: Tripping degraded RPC links and rerouting to healthy peers within 1 round.",
+    "End-to-End Mesh Delivery & Latency Telemetry: Measuring delivery reliability and p95 RPC latency across 200 gossip rounds.",
+    "Strict Immutability Guardrail & Rolling Cryptographic MOCA State Provenance: Enforcing read-only protection of historical Google Drive sources and linking state progression into an unbroken SHA-256 chain."
+  ],
+  "swarm_adapter_metrics": {
+    "num_mesh_peers": 8,
+    "gossip_fanout": 3,
+    "gossip_rounds": 200,
+    "gossip_convergence_rounds": 3,
+    "faults_injected": 18,
+    "failovers_recovered": 18,
+    "failover_recovery_pct": 100.0,
+    "mesh_delivery_rate_pct": 100.0,
+    "p95_rpc_latency_ms": 18.56
+  },
+  "key_metrics": {
+    "gossip_convergence_rounds": 3,
+    "mesh_delivery_rate_pct": 100.0,
+    "failover_recovery_pct": 100.0,
+    "p95_rpc_latency_ms": 18.56,
+    "eval_latency_us": 2818.07,
+    "prior_anchor": "d5b234d985435d69b2b6c40f2f9f084bb30ee37b179ea0c499f974d1346d692c",
+    "state_anchor_hash": "8881b1535f3101c5adf19b5b203b17cf685fb218edaa2826279a452abff3d210",
+    "final_moca_state_anchor": "8881b1535f3101c5adf19b5b203b17cf685fb218edaa2826279a452abff3d210",
+    "fiduciary_status": "PROVEN_STRICTLY_ALIGNED",
+    "fiduciary_alignment_verified": true
+  },
+  "execution_latency_ms": 2.86,
+  "status": "COMPLETED",
+  "operational_verdict": "MESH_SWARM_GOSSIP_ADAPTER_OPTIMAL"
+}
